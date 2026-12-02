@@ -1,0 +1,7 @@
+downloads/
+exports/
+projects/*/node_modules/
+*.mp4
+*.mov
+*.wav
+projects/*/work/
