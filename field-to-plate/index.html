@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>From Field to Plate: By the Numbers</title>
+  <title>From Field to Plate: What the Numbers Say</title>
   <meta name="description" content="An interactive look at Nebraska agriculture, the H-2A worker program and what it costs farms to bring seasonal workers here.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,12 +56,6 @@
     .try { animation: ring 1.6s ease-out infinite; }
     @media (prefers-color-scheme: dark) { .cta { color: #1a1a1a; } .cta .cursor { color: #1a1a1a; } .cta-steps li { background: rgba(0,0,0,.14); } .cta-steps b { background: #1a1a1a; color: var(--h2a); } }
     .when { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 4px 11px; margin: 4px 0 12px; color: var(--muted); }
-    .watch { background: var(--paper); border-left: 4px solid var(--gold); border-radius: 0 6px 6px 0; padding: 10px 14px; margin: 0 0 18px; font-size: .92rem; }
-    .watch b { color: var(--gold); text-transform: uppercase; font-size: .75rem; letter-spacing: .08em; margin-right: 4px; }
-    .glance { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 20px 6px; margin: 0 0 22px; }
-    .glance h2 { font-family: var(--sans); font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
-    .glance .stat { font-size: clamp(1.7rem, 5.5vw, 2.3rem); color: var(--h2a); }
-    .glance .stat small { color: var(--muted); }
 
     /* Controls */
     .seg { display: inline-flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; margin: 0 8px 12px 0; }
@@ -125,6 +119,15 @@
     td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
     tr.hl td { background: var(--h2a-soft); }
     @media (max-width: 520px) { .rowbar { grid-template-columns: 1fr; gap: 2px; } .panel { padding: 18px 14px; } }
+
+    /* Embed mode: ?embed=scope|workers|cost shows one piece, for dropping into a story */
+    .embed-foot { display: none; }
+    body.embed { background: transparent; }
+    body.embed .wrap { padding: 0; max-width: none; }
+    body.embed .kicker, body.embed h1, body.embed .dek, body.embed .cta, body.embed .tabs { display: none; }
+    body.embed .panel { border-top: 1px solid var(--rule); border-radius: 8px; }
+    body.embed .embed-foot { display: block; font-size: .78rem; color: var(--muted); margin: 10px 2px 0; }
+    body.embed .embed-foot a { color: var(--h2a); font-weight: 700; }
   </style>
 </head>
 <body>
@@ -135,35 +138,26 @@
   <div class="cta">
     <div class="cta-top">
       <svg class="cursor" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M5 2l14 10-6.2 1.2L16 21l-3 1.2-3.2-7.6L5 18z" fill="currentColor" stroke="var(--h2a)" stroke-width="1.2" stroke-linejoin="round"/></svg>
-      <div><span class="cta-big">This page is interactive.</span><span class="cta-sub">Click, tap or slide anything. Nothing here is just a picture.</span></div>
+      <div><span class="cta-big">This page is interactive.</span><span class="cta-sub">Click or tap anything. Nothing here is just a picture.</span></div>
     </div>
     <ol class="cta-steps">
-      <li><b>1</b>Tap a tab above the chart to switch topics</li>
+      <li><b>1</b>Tap a tab to switch between scope, workers and cost</li>
       <li><b>2</b>Click bars, buttons and toggles to reveal details</li>
-      <li><b>3</b>Drag the sliders to scale the numbers up</li>
+      <li><b>3</b>Select a bar or segment to see the exact number</li>
     </ol>
   </div>
 
-  <section class="glance" aria-label="Nebraska at a glance">
-    <h2>Nebraska at a glance: the latest numbers</h2>
-    <div class="statrow">
-      <div class="stat">4,204<small>H-2A farm jobs certified in Nebraska, federal fiscal year 2025 (up 6% from FY2023)</small></div>
-      <div class="stat">5,592<small>seasonal foreign workers sought by Nebraska employers in 2026 (H-2A and H-2B)</small></div>
-      <div class="stat">44%<small>of Nebraska's economic output comes from agriculture and food industries (2026 report)</small></div>
-      <div class="stat">$167B<small>in economic output from that food chain ($167.19 billion, 2026 report)</small></div>
-    </div>
-  </section>
-
   <div class="tabs" role="tablist" aria-label="Choose a data view" id="tabs"></div>
   <div id="panels"></div>
+  <p class="embed-foot">Part of <a href="./" target="_top">From Field to Plate: What the Numbers Say</a>, an interactive graphic by Dawson Iasillo, Nebraska News Service.</p>
 </div>
 
 <script>
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
+  const EMBED = new URLSearchParams(location.search).get("embed");
   const fmt = n => n.toLocaleString("en-US");
   const usd = n => "$" + fmt(n);
-  const money = n => "$" + n.toFixed(2);
 
   /* ---------- DATA (from the research packet; see notes in the footers) ---------- */
   const H2A = [
@@ -185,28 +179,15 @@
   };
   const sum = a => a.reduce((t, x) => t + x.v, 0);
   const H2A_TOTAL = sum(COST.h2a), DOM_TOTAL = sum(COST.dom); // 28,250 / 17,875
-  const FEES = {
-    "Large employer|Named workers":   { orig: 460, base: 1090, asylum: 600, total: 1690, pct: 267 },
-    "Large employer|Unnamed workers": { orig: 460, base: 530,  asylum: 600, total: 1130, pct: 146 },
-    "Small employer|Named workers":   { orig: 460, base: 545,  asylum: 300, total: 845,  pct: 84 },
-    "Small employer|Unnamed workers": { orig: 460, base: 460,  asylum: 300, total: 760,  pct: 65 }
-  };
-  const WAGE = {
-    "Skill Level I":  { h2a: 14.91, us: 16.25 },
-    "Skill Level II": { h2a: 19.22, us: 20.56 }
-  };
-
   const when = t => `<span class="when">Numbers from: ${t}</span>`;
-  const watch = t => `<p class="watch"><b>What to watch</b> ${t}</p>`;
 
   /* ---------- Tabs scaffolding ---------- */
   const views = [
-    { id: "picture", title: "The big picture (2025–26)", render: picture },
-    { id: "workforce", title: "The workforce (FY23–26)", render: workforce },
-    { id: "cost", title: "The cost (2024)", render: cost },
-    { id: "fees", title: "The fees (since Apr. 2024)", render: fees },
-    { id: "wages", title: "The wages (2026–27)", render: wages }
+    { id: "scope", title: "The scope (2025–26)", render: scope },
+    { id: "workers", title: "The workers (FY23–26)", render: workers },
+    { id: "cost", title: "The cost (2024–27)", render: cost }
   ];
+  const ALIAS = { glance: "scope", picture: "scope", workforce: "workers", fees: "cost", wages: "cost" };
   const tabs = $("#tabs"), panels = $("#panels");
   views.forEach((v, i) => {
     const b = document.createElement("button");
@@ -233,16 +214,15 @@
       if (on && !v.ready) { v.render(v.panel); v.ready = true; }
     });
     if (focus) views[i].btn.focus();
-    try { history.replaceState(null, "", "#" + views[i].id); } catch (e) {}
+    if (!EMBED) { try { history.replaceState(null, "", "#" + views[i].id); } catch (e) {} }
   }
 
-  /* ---------- 1. Big picture: waffle ---------- */
-  function picture(el) {
+  /* ---------- 1. The scope: waffle + headline numbers ---------- */
+  function scope(el) {
     el.innerHTML = `
-      <h2>2025–26: Nebraska agriculture is 5% of GDP at the farm gate, but 44% of economic output across the food chain</h2>
+      <h2>Agriculture is 5% of Nebraska's GDP at the farm gate, but 44% of economic output across the food chain</h2>
       ${when("2025 state GDP · 2026 Feeding the Economy report · 2026 seasonal labor figures")}
       <p class="lead">Count only the farms, and agriculture looks small. Count the whole food chain, and it is nearly half of what Nebraska produces.</p>
-      ${watch("The jump from 5 squares to 44 when you switch to “The whole food chain” (different yardsticks, so read it as a contrast in scope). The seasonal workers below help staff the farm side of that chain.")}
       <div class="controls" role="group" aria-label="Choose what to count">
         <div class="seg">
           <button type="button" data-m="farm" aria-pressed="true">Just the farms</button>
@@ -255,18 +235,18 @@
       </div>
       <p class="readout" id="w-read"></p>
       <div class="statrow" style="margin-top:22px">
-        <div class="stat">5,592<small>seasonal foreign workers sought in Nebraska in 2026 (H-2A farm: 4,150 · H-2B other seasonal: 1,442)</small></div>
-        <div class="stat">52<small>seasonal foreign labor positions per 10,000 Nebraska employees</small></div>
-        <div class="stat">15th<small>highest reliance on H-2A and H-2B workers in the nation (2026)</small></div>
+        <div class="stat">$167B<small>in economic output from the food chain ($167.19 billion)</small></div>
+        <div class="stat">4,204<small>H-2A farm jobs certified in Nebraska, federal fiscal year 2025 (up 6% from FY2023)</small></div>
+        <div class="stat">5,592<small>seasonal foreign workers sought by Nebraska employers in 2026 (H-2A farm: 4,150 · H-2B other seasonal: 1,442)</small></div>
       </div>
-      <p class="src">Sources: Feeding the Economy Report 2026 ($167.19 billion, 44% of the state's economic output); U.S. Bureau of Economic Analysis (2025 Nebraska GDP $206.6 billion; agriculture, forestry, fishing and hunting $10.6 billion); Manifest Law (2026 seasonal labor figures).</p>`;
+      <p class="src">Sources: Feeding the Economy Report 2026; U.S. Bureau of Economic Analysis (2025 Nebraska GDP $206.6 billion; agriculture, forestry, fishing and hunting $10.6 billion); U.S. Department of Labor certifications via UC Davis Rural Migration News (FY2023–FY2025); Manifest Law (2026 seasonal labor figures).</p>`;
     const w = $("#waffle", el);
     for (let i = 0; i < 100; i++) w.appendChild(document.createElement("i"));
     const modes = {
       farm:  { n: 5,  num: "5%",  cap: "of Nebraska's GDP is direct farm output (agriculture, forestry, fishing and hunting)",
-               read: "<b>$10.6 billion</b> of Nebraska's <b>$206.6 billion</b> GDP in 2025. The Bureau of Economic Analysis figure counts only direct output, not food processing, supply networks or the industries that depend on agriculture." },
+               read: "<b>$10.6 billion</b> of Nebraska's <b>$206.6 billion</b> GDP in 2025. This counts only direct output, not food processing, supply networks or the industries that depend on agriculture." },
       chain: { n: 44, num: "44%", cap: "of Nebraska's economic output comes from agriculture and food-related industries",
-               read: "<b>$167.19 billion</b> in economic output, per the 2026 Feeding the Economy Report. This is the whole chain: production, processing and related industries. (Different yardsticks, GDP versus economic output, so treat the two squares as a contrast in scope, not an exact ratio.)" }
+               read: "<b>$167.19 billion</b> in economic output, per the 2026 Feeding the Economy Report. This is the whole chain: production, processing and related industries. (Different yardsticks, GDP versus economic output, so read the two as a contrast in scope, not an exact ratio.)" }
     };
     function setMode(m) {
       const d = modes[m];
@@ -281,17 +261,16 @@
     setMode("farm");
   }
 
-  /* ---------- 2. Workforce: columns ---------- */
-  function workforce(el) {
+  /* ---------- 2. The workers: columns ---------- */
+  function workers(el) {
     el.innerHTML = `
-      <h2>FY2023–FY2025: Certified H-2A farm jobs in Nebraska rose 6%, to 4,204</h2>
+      <h2>Certified H-2A farm jobs in Nebraska grew from 3,965 to 4,204 between FY2023 and FY2025</h2>
       ${when("U.S. Department of Labor certifications, FY2023–FY2025 · 2026 estimate")}
-      <p class="lead">The number of seasonal farm jobs the U.S. Department of Labor certified for H-2A workers in Nebraska has risen every year since FY2023. Select a bar for details.</p>
-      ${watch("The climb from 3,965 to 4,204 certified jobs, and the hatched 2026 bar, which is a different kind of estimate.")}
+      <p class="lead">Each bar is the number of seasonal farm jobs the U.S. Department of Labor certified for H-2A workers in Nebraska. Select a bar for details.</p>
       <div class="cols" id="cols"></div>
       <div class="xlab" id="xlab"></div>
       <p class="readout" id="wf-read" aria-live="polite"></p>
-      <p class="note">Hatched bar is a different measure: 2026 is Manifest Law's estimate of foreign agricultural labor <em>demand</em>, not a DOL certification count. The Nebraska Department of Education counted 1,657 H-2A workers during the 2019 peak season; that number is not directly comparable, so it is left off the chart.</p>
+      <p class="note">Hatched bar is a different measure: 2026 is Manifest Law's estimate of foreign agricultural labor <em>demand</em>, not a DOL certification count. The Nebraska Department of Education counted 1,657 H-2A workers during the 2019 peak season; that is a different kind of count, so it is not on the chart.</p>
       <p class="src">Sources: U.S. Department of Labor certifications via UC Davis Rural Migration News (FY23–FY25); Manifest Law (2026); Nebraska Department of Education (2019).</p>`;
     const cols = $("#cols", el), xl = $("#xlab", el), read = $("#wf-read", el);
     const max = 4500;
@@ -322,44 +301,21 @@
     pick(2);
   }
 
-  /* ---------- 3. Cost: stacked bars + calculator ---------- */
+  /* ---------- 3. The cost: per-worker bars + fees + wage floor ---------- */
   function cost(el) {
     el.innerHTML = `
-      <h2>2024 estimate: Nebraska farms spend about ${usd(H2A_TOTAL)} per H-2A worker for a 125-day season</h2>
-      ${when("2024 cost estimates (Castillo, Martin and Rutledge; Rural Migration News)")}
+      <h2>Bringing an H-2A worker to Nebraska costs a farm about ${usd(H2A_TOTAL)} for a 125-day season</h2>
+      ${when("2024 cost estimates · USCIS fees since April 2024 · DOL wage rates 2026–27")}
       <p class="lead">That is about <b>${usd(H2A_TOTAL - DOM_TOTAL)} more</b> than a domestic worker. The wages are the same. The difference is getting the worker here and housing them. Select a segment.</p>
-      ${watch(`Where the money goes: ${usd(16250)} in wages, plus ${usd(10000)} for housing and transport and ${usd(2000)} to procure workers. Farms pay these costs on top of wages to keep seasonal work covered.`)}
       <div class="rowbar"><b>H-2A worker</b><div class="barline"><div class="stack" id="s-h2a" style="width:100%"></div></div></div>
       <div class="rowbar"><b>Domestic worker</b><div class="barline"><div class="stack" id="s-dom"></div></div></div>
       <p class="readout" id="c-read" aria-live="polite"></p>
-
-      <div class="calc">
-        <h3>Scale it up</h3>
-        <p class="note" style="margin:0 0 6px">Multiplies the per-worker estimates above. This is illustrative math, not any farm's actual books.</p>
-        <div class="controls" role="group" aria-label="Presets">
-          <button type="button" class="chip" data-n="1" aria-pressed="false">One worker</button>
-          <button type="button" class="chip" data-n="4150" aria-pressed="false" style="margin-left:6px">All of Nebraska (4,150)</button>
-        </div>
-        <label for="n">H-2A workers: <output id="n-out">1</output></label>
-        <input id="n" type="range" min="1" max="4150" step="1" value="1">
-        <div class="grid3">
-          <div><small>Cost with H-2A workers</small><span class="big" id="o-h2a"></span></div>
-          <div><small>Same headcount, domestic</small><span class="big" id="o-dom"></span></div>
-          <div><small>Extra cost of H-2A</small><span class="big" style="color:var(--h2a)" id="o-diff"></span></div>
-        </div>
-        <h3 style="margin-top:26px">What one Nebraska farm might look like</h3>
-        <p class="note" style="margin:0 0 8px">A made-up example, not a real farm. Pick a crew size to see how one farm's season could add up using the same 2024 per-worker estimates.</p>
-        <div class="controls" role="group" aria-label="Example crew size">
-          <button type="button" class="chip" data-f="5" aria-pressed="false">Small crew (5)</button>
-          <button type="button" class="chip" data-f="20" aria-pressed="true" style="margin-left:6px">Mid-size crew (20)</button>
-          <button type="button" class="chip" data-f="50" aria-pressed="false" style="margin-left:6px">Large crew (50)</button>
-        </div>
-        <div class="stack" id="farm-bar" style="margin-top:12px"></div>
-        <div class="legend"><span style="--sw:#b3261e">Wages</span><span style="--sw:#d4574d">Housing and transport</span><span style="--sw:#e29087">Procuring workers</span></div>
-        <p class="readout" id="farm-read" aria-live="polite"></p>
+      <div class="statrow" style="margin-top:22px">
+        <div class="stat">$1,690<small>federal filing fee for a large employer's H-2A petition naming workers, up from $460 before April 2024 (+267%)</small></div>
+        <div class="stat">$14.91<small>an hour: Nebraska's 2026–27 H-2A wage floor at Skill Level I ($19.22 at Level II). It is $1.34 below the rate for U.S. workers in the same job category.</small></div>
       </div>
-      <p class="note">The statewide figure is "back of napkin" math that assumes every worker costs exactly $28,250 and ignores recent federal rule changes.</p>
-      <p class="src">Source: Table 3, "Cost of Employing an H-2A Versus a Domestic Worker," Choices Magazine, citing Rural Migration News (2024b) and Castillo, Martin and Rutledge (2024).</p>`;
+      <p class="note">These per-worker figures are 2024 estimates from published research, not any one farm's books. Individual farms report different overhead, and wage rates can change from year to year.</p>
+      <p class="src">Sources: Table 3, "Cost of Employing an H-2A Versus a Domestic Worker," Choices Magazine, citing Rural Migration News (2024b) and Castillo, Martin and Rutledge (2024); USCIS Form G-1055 fee schedule; U.S. Department of Labor, Office of Foreign Labor Certification, H-2A Adverse Effect Wage Rates, Nebraska 2026–2027.</p>`;
 
     const max = H2A_TOTAL, read = $("#c-read", el);
     function build(id, parts, total) {
@@ -372,7 +328,7 @@
         b.textContent = p.v / total > .12 ? usd(p.v) : "";
         b.setAttribute("aria-label", `${p.name}: ${usd(p.v)}`);
         b.addEventListener("click", () => {
-          document.querySelectorAll(".seg-bar.hl").forEach(x => x.classList.remove("hl"));
+          el.querySelectorAll(".seg-bar.hl").forEach(x => x.classList.remove("hl"));
           b.classList.add("hl");
           read.innerHTML = `<b>${p.name}:</b> ${usd(p.v)} per worker.`;
         });
@@ -386,117 +342,20 @@
     build("#s-dom", COST.dom, DOM_TOTAL);
     $("#s-dom", el).style.width = `calc((100% - 82px) * ${DOM_TOTAL / max})`;
     read.innerHTML = `Housing and transport alone (${usd(10000)}) is the single biggest add-on. Domestic workers carry ${usd(1625)} in payroll taxes instead.`;
-
-    const n = $("#n", el);
-    function calc() {
-      const k = +n.value;
-      $("#n-out", el).textContent = fmt(k);
-      $("#o-h2a", el).textContent = usd(k * H2A_TOTAL);
-      $("#o-dom", el).textContent = usd(k * DOM_TOTAL);
-      $("#o-diff", el).textContent = usd(k * (H2A_TOTAL - DOM_TOTAL));
-      el.querySelectorAll(".chip[data-n]").forEach(c => c.setAttribute("aria-pressed", +c.dataset.n === k));
-    }
-    const farmEl = $("#farm-bar", el), farmRead = $("#farm-read", el);
-    function farm(k) {
-      const parts = COST.h2a.map(p => ({ name: p.name, v: p.v * k, cls: p.cls }));
-      const tot = k * H2A_TOTAL;
-      farmEl.innerHTML = "";
-      [...parts].reverse().forEach(p => {
-        const b = document.createElement("span");
-        b.className = "seg-bar " + p.cls;
-        b.style.cssText = `display:block;flex-basis:${p.v / tot * 100}%;line-height:44px;text-align:center`;
-        b.textContent = p.v / tot > .12 ? usd(p.v) : "";
-        b.title = `${p.name}: ${usd(p.v)}`;
-        farmEl.appendChild(b);
-      });
-      const diff = k * (H2A_TOTAL - DOM_TOTAL);
-      farmRead.innerHTML = `<b>${k} H-2A workers for one 125-day season:</b> about <b>${usd(tot)}</b> in total. That is ${usd(k * 16250)} in wages, ${usd(k * 10000)} for housing and transport and ${usd(k * 2000)} to procure the workers. The same crew of domestic workers would run about ${usd(k * DOM_TOTAL)}, so the farm pays roughly <b>${usd(diff)}</b> more to bring the season's crew here.`;
-      el.querySelectorAll("[data-f]").forEach(c => c.setAttribute("aria-pressed", +c.dataset.f === k));
-    }
-    el.querySelectorAll("[data-f]").forEach(c => c.addEventListener("click", () => farm(+c.dataset.f)));
-    farm(20);
-    n.addEventListener("input", calc);
-    el.querySelectorAll(".chip[data-n]").forEach(c => c.addEventListener("click", () => { n.value = c.dataset.n; calc(); }));
-    calc();
   }
 
-  /* ---------- 4. Fees ---------- */
-  function fees(el) {
-    el.innerHTML = `
-      <h2>Since April 1, 2024: Filing to bring H-2A workers costs farms up to 267% more</h2>
-      ${when("USCIS fee schedule in effect since April 1, 2024")}
-      <p class="lead">The federal I-129 petition that farms file to bring H-2A workers has gotten much more expensive. Pick an employer size.</p>
-      ${watch("The gap between the “Original fee” and “Fee now” bars. Small employers (25 or fewer full-time employees) face smaller increases.")}
-      <div class="controls">
-        <div class="seg" role="group" aria-label="Employer size">
-          <button type="button" data-k="size" data-v="Large employer" aria-pressed="true">Large employer</button>
-          <button type="button" data-k="size" data-v="Small employer" aria-pressed="false">Small employer</button>
-        </div>
-      </div>
-      <div class="rowbar"><b>Original fee</b><div class="barline"><div class="stack" id="f-orig"></div></div></div>
-      <div class="rowbar"><b>Fee now</b><div class="barline"><div class="stack" id="f-new"></div></div></div>
-      <div class="legend"><span style="--sw:var(--base)">Original fee</span><span style="--sw:#b3261e">New base fee</span><span style="--sw:#e29087">Asylum program fee</span></div>
-      <p class="readout" id="f-read" aria-live="polite"></p>
-      <p class="note">Figures are for petitions naming specific workers. "Small" means 25 or fewer full-time employees. Nonprofits are exempt from the asylum fee.</p>
-      <p class="src">Sources: USCIS Form G-1055 fee schedule; Farm Bureau, "Snail Mail and Government Bills: H-2A Application Costs."</p>`;
-    const sel = { size: "Large employer", type: "Named workers" };
-    const maxFee = 1690;
-    function seg(cls, v, total, label) {
-      return `<span class="seg-bar ${cls}" style="display:block;flex-basis:${v / total * 100}%;line-height:44px;text-align:center" title="${label}: ${usd(v)}">${usd(v)}</span>`;
-    }
-    function draw() {
-      const d = FEES[sel.size + "|" + sel.type];
-      const so = $("#f-orig", el), sn = $("#f-new", el);
-      so.style.width = `calc((100% - 82px) * ${d.orig / maxFee})`;
-      sn.style.width = `calc((100% - 82px) * ${d.total / maxFee})`;
-      so.innerHTML = `<span class="seg-bar d1" style="display:block;flex-basis:100%;line-height:44px;text-align:center">${usd(d.orig)}</span>`;
-      sn.innerHTML = seg("c1", d.base, d.total, "New base fee") + seg("c3", d.asylum, d.total, "Asylum program fee");
-      el.querySelectorAll(".total").forEach(x => x.remove());
-      so.parentElement.insertAdjacentHTML("beforeend", `<span class="total">${usd(d.orig)}</span>`);
-      sn.parentElement.insertAdjacentHTML("beforeend", `<span class="total">${usd(d.total)}</span>`);
-      $("#f-read", el).innerHTML = `<b>${sel.size}:</b> ${usd(d.orig)} → ${usd(d.total)}, an increase of <b>${d.pct}%</b> (${usd(d.base)} base fee plus a ${usd(d.asylum)} asylum program fee).`;
-      el.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", sel[b.dataset.k] === b.dataset.v));
-    }
-    el.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { sel[b.dataset.k] = b.dataset.v; draw(); }));
-    draw();
+  if (EMBED) {
+    document.body.classList.add("embed");
+    select(Math.max(0, views.findIndex(v => v.id === (ALIAS[EMBED] || EMBED))), false);
+    // Tell the host page how tall this piece is so the iframe can fit it.
+    const sendHeight = () => parent.postMessage({ type: "ftp-height", id: EMBED, height: document.documentElement.scrollHeight }, "*");
+    new ResizeObserver(sendHeight).observe(document.body);
+    addEventListener("load", sendHeight);
+  } else {
+    const hash = location.hash.slice(1);
+    const start = views.findIndex(v => v.id === (ALIAS[hash] || hash));
+    select(start < 0 ? 0 : start, false);
   }
-
-  /* ---------- 5. Wages ---------- */
-  function wages(el) {
-    el.innerHTML = `
-      <h2>2026–27: Nebraska's H-2A wage floor is $14.91 to $19.22 an hour, depending on skill level</h2>
-      ${when("U.S. Department of Labor H-2A wage rates for Nebraska, 2026–2027")}
-      <p class="lead">The Adverse Effect Wage Rate (AEWR) is the minimum hourly wage U.S. farm employers must offer under H-2A. It is meant to keep guest workers from pulling down pay for domestic workers.</p>
-      ${watch("The gap between the two bars: at both skill levels, the H-2A rate is $1.34 an hour below the rate for U.S. workers in the same job category.")}
-      <div class="controls"><div class="seg" role="group" aria-label="Skill level">
-        <button type="button" data-v="Skill Level I" aria-pressed="true">Skill Level I</button>
-        <button type="button" data-v="Skill Level II" aria-pressed="false">Skill Level II</button>
-      </div></div>
-      <div class="rowbar"><b>U.S. workers</b><div class="barline"><div class="stack" id="w-us"></div></div></div>
-      <div class="rowbar"><b>H-2A workers</b><div class="barline"><div class="stack" id="w-h2a"></div></div></div>
-      <p class="readout" id="wg-read" aria-live="polite"></p>
-      <p class="note">Employers must pay the highest applicable rate among several benchmarks, which typically include the AEWR, the prevailing wage, the federal minimum wage, the state minimum wage or a collective bargaining wage. For farms like Daniels Produce, changes to how the rate is calculated and uncertainty about future rates make it hard to plan: "I literally can't because I have no idea what my labor is going to cost."</p>
-      <p class="src">Source: U.S. Department of Labor, Office of Foreign Labor Certification, H-2A Adverse Effect Wage Rates, Nebraska 2026–2027. Nebraska-specific figures on how wages have changed since 2020 were not available.</p>`;
-    let level = "Skill Level I";
-    const max = 20.56;
-    function draw() {
-      const d = WAGE[level];
-      [["#w-us", d.us, "d1"], ["#w-h2a", d.h2a, "c1"]].forEach(([id, v, c]) => {
-        const s = $(id, el);
-        s.style.width = `calc((100% - 82px) * ${v / max})`;
-        s.innerHTML = `<span class="seg-bar ${c}" style="display:block;flex-basis:100%"></span>`;
-        const p = s.parentElement; p.querySelectorAll(".total").forEach(x => x.remove());
-        p.insertAdjacentHTML("beforeend", `<span class="total">${money(v)}/hr</span>`);
-      });
-      $("#wg-read", el).innerHTML = `<b>${level}:</b> the H-2A rate is <b>${money(d.us - d.h2a)} per hour lower</b> than the rate for U.S. workers in the same job category.`;
-      el.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === level));
-    }
-    el.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { level = b.dataset.v; draw(); }));
-    draw();
-  }
-
-  const start = views.findIndex(v => "#" + v.id === location.hash);
-  select(start < 0 ? 0 : start, false);
 })();
 </script>
 </body>
