@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">
   <title>Field to Plate: embed pieces for the story</title>
   <style>
-    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; line-height: 1.5; color: #1a1a1a; background: #faf7f2; }
+    body { font-family: "Times New Roman", Times, serif; max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; line-height: 1.5; color: #1a1a1a; background: #faf7f2; }
     h1 { margin: 0 0 4px; } h2 { margin: 36px 0 2px; font-size: 1.15rem; }
     .where { color: #5f5b55; margin: 0 0 8px; }
     textarea { width: 100%; height: 7.2em; font: .8rem/1.4 ui-monospace, Menlo, monospace; padding: 8px; border: 1px solid #ddd6ca; border-radius: 6px; background: #fff; }
@@ -21,9 +21,9 @@
 <script>
 const BASE = "https://diasillo25.github.io/field-to-plate/";
 const pieces = [
-  { id: "workers", t: "1. The workforce", w: "Under the paragraph that begins \u201cNationally, the National Center on Farmworker Health.\u201d" },
-  { id: "farm",    t: "2. One family farm", w: "In \u201cThe work that machines cannot do,\u201d after \u201cAll 24 workers returned the following year.\u201d" },
-  { id: "cost",    t: "3. The added cost", w: "In \u201cThe cost of bringing workers to Nebraska,\u201d after the \u201cI literally can't\u201d quote." }
+  { id: "scope",   t: "1. The scope", w: "Under the paragraph that begins \u201cImmigrant labor plays an important role.\u201d" },
+  { id: "workers", t: "2. The workers", w: "Under the paragraph that begins \u201cOne way farmers address those labor needs.\u201d" },
+  { id: "cost",    t: "3. The cost", w: "Under the paragraph that begins \u201cHiring H-2A workers brings costs beyond wages.\u201d" }
 ];
 const list = document.getElementById("list");
 pieces.forEach(p => {
