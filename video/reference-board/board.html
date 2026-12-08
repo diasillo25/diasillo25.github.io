@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference board</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #151515; color: #eee; }
+  header { position: sticky; top: 0; background: #1f1f1f; padding: 10px 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; z-index: 1; }
+  header b { margin-right: auto; }
+  select { font: inherit; padding: 4px; }
+  h2 { margin: 28px 18px 8px; font-size: 1rem; }
+  .tag { font-size: .75rem; padding: 2px 8px; border-radius: 99px; margin-right: 8px; color: #111; }
+  .good .tag { background: #7ee08a; } .bad .tag { background: #ff8a80; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; padding: 0 18px; }
+  .card { background: #222; border: 3px solid transparent; border-radius: 10px; padding: 8px; }
+  .card.up { border-color: #3fbf55; } .card.down { border-color: #e5534b; }
+  img { width: 100%; border-radius: 6px; display: block; }
+  .row { display: flex; gap: 6px; align-items: center; margin: 8px 0 6px; font-size: .8rem; color: #aaa; }
+  .row span { margin-right: auto; }
+  button { font-size: 1.1rem; background: #333; border: 2px solid #444; border-radius: 8px; padding: 4px 14px; cursor: pointer; }
+  button[aria-pressed="true"].u { background: #3fbf55; } button[aria-pressed="true"].d { background: #e5534b; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 48px; font: inherit; font-size: .85rem; background: #181818; color: #eee; border: 1px solid #444; border-radius: 6px; padding: 6px; resize: vertical; }
+</style>
+</head>
+<body>
+<header>
+  <b>Reference board</b>
+  <span id="count"></span>
+  <label>Show <select id="filter"><option value="all">all</option><option value="todo">not voted</option><option value="up">thumbs up</option><option value="down">thumbs down</option></select></label>
+  <span id="status" role="status">Votes save automatically</span>
+</header>
+<main id="main"></main>
+<script>
+let votes = {}, total = 0;
+const $ = s => document.querySelector(s);
+const count = () => $("#count").textContent = Object.values(votes).filter(v => v.vote).length + " of " + total + " voted";
+let queue = Promise.resolve();
+function save(key) {
+  const v = votes[key];
+  queue = queue.then(() => fetch("/vote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key, ...v }) }))
+    .then(r => { if (!r.ok) throw 0; $("#status").textContent = "Saved"; })
+    .catch(() => { $("#status").textContent = "NOT SAVED: is the server still running?"; });
+  count();
+}
+function filter() {
+  const f = $("#filter").value;
+  document.querySelectorAll(".card").forEach(c => {
+    const v = votes[c.dataset.key]?.vote;
+    c.hidden = !(f === "all" || (f === "todo" ? !v : v === f));
+  });
+}
+fetch("/data").then(r => r.json()).then(data => {
+  votes = data.votes;
+  if (!data.videos.length) $("#main").innerHTML = "<h2>No screenshots yet. Put videos in video/references/videos and run extract.sh.</h2>";
+  for (const v of data.videos) {
+    const sec = document.createElement("section");
+    sec.className = v.name.startsWith("bad") ? "bad" : "good";
+    sec.innerHTML = `<h2><span class="tag">${sec.className === "bad" ? "Your “bad” list" : "Your “good” list"}</span>${v.name}</h2><div class="grid"></div>`;
+    v.frames.forEach((f, i) => {
+      total++;
+      const key = v.name + "/" + f, c = document.createElement("div");
+      c.className = "card"; c.dataset.key = key;
+      c.innerHTML = `<img loading="lazy" src="/frames/${key}" alt="${v.name} at second ${i + 1}"><div class="row"><span>${Math.floor(i / 60)}:${String(i % 60).padStart(2, "0")}</span><button class="u" aria-label="Emulate">👍</button><button class="d" aria-label="Don't emulate">👎</button></div><textarea placeholder="Why? (optional)"></textarea>`;
+      const [u, d] = c.querySelectorAll("button"), t = c.querySelector("textarea");
+      const paint = () => { const x = votes[key]?.vote; u.setAttribute("aria-pressed", x === "up"); d.setAttribute("aria-pressed", x === "down"); c.classList.toggle("up", x === "up"); c.classList.toggle("down", x === "down"); };
+      const set = choice => { const cur = votes[key] || {}; votes[key] = { vote: cur.vote === choice ? null : choice, note: t.value }; paint(); save(key); };
+      u.onclick = () => set("up"); d.onclick = () => set("down");
+      t.value = votes[key]?.note || "";
+      t.onchange = () => { votes[key] = { vote: votes[key]?.vote || null, note: t.value }; save(key); };
+      paint(); sec.querySelector(".grid").appendChild(c);
+    });
+    $("#main").appendChild(sec);
+  }
+  $("#filter").onchange = filter;
+  count();
+});
+</script>
+</body>
+</html>

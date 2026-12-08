@@ -5,3 +5,4 @@ projects/*/node_modules/
 *.mov
 *.wav
 projects/*/work/
+references/

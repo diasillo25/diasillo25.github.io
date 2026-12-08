@@ -5,8 +5,8 @@
   --rule: #ddd6ca;
   --card: #ffffff;
   --accent: #b3261e;
-  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
-  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Times New Roman", Times, "Liberation Serif", serif;
+  --sans: "Times New Roman", Times, "Liberation Serif", serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -26,7 +26,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 1.0625rem;
+  font-size: 1.15rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
