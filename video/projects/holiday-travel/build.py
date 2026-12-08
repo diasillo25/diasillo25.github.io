@@ -27,7 +27,7 @@ LINES = [
  ("L8",2,89.28,95.02,[2905,2897],"For students flying home, booking tickets around the holidays can make an already expensive trip even harder to afford."),
  ("L9",2,96.10,98.90,"A","And it's not just Nebraska students feeling this pressure."),
  ("L10",2,109.58,122.14,[2903,2907,2904],"A Forbes Advisor survey of 1,000 Americans planning to travel in 2026 found that 30% said rising airfare was affecting their travel decisions, while 29% pointed to increasing fuel costs."),
- ("L11",2,122.90,132.84,[2909],"The U.S. Travel Association also projects travel-related prices will increase 7.2% in 2026, more than double its projected overall inflation rate."),
+ ("L11",2,122.90,132.84,[2909,2898],"The U.S. Travel Association also projects travel-related prices will increase 7.2% in 2026, more than double its projected overall inflation rate."),
  ("L12",1,111.44,119.28,[2891,2893,2892],"For college students already paying for tuition, rent, groceries, and other everyday expenses, traveling home can mean cutting costs elsewhere."),
  ("L13",2,145.36,150.64,[2895,2894],"Some students may carpool, split gas money with friends, or book flights months in advance."),
  ("L14",2,151.32,154.06,[2877],"Others may have to rethink their holiday travel plans altogether."),
@@ -246,7 +246,7 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
     open(f"{WORK}/captions.ass","w").write(head + "\n".join(ev) + "\n")
 
 def final():
-    out = f"{OUT}/holiday-travel-v3.mp4"
+    out = f"{OUT}/holiday-travel-v4.mp4"
     run([FF,"-y","-loglevel","error","-i",f"{WORK}/base.mp4","-vf",f"ass={WORK}/captions.ass:fontsdir=/System/Library/Fonts",
          "-c:v","libx264","-crf","20","-preset","medium","-pix_fmt","yuv420p","-c:a","copy","-movflags","+faststart",out])
     print("rendered", out, f"{duration(out):.1f}s")

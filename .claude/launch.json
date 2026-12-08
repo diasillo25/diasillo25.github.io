@@ -1,0 +1,22 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "reference-board",
+      "runtimeExecutable": "/Users/dawsoniasillo/.local/node/bin/node",
+      "runtimeArgs": [
+        "/Users/dawsoniasillo/Documents/MultiMedia/diasillo25.github.io/video/reference-board/server.js"
+      ],
+      "port": 8787
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "/Users/dawsoniasillo/.local/node/bin/node",
+      "runtimeArgs": [
+        "-e",
+        "require('http').createServer((q,r)=>{const f=require('path').basename(q.url.split('?')[0])||'index.html';require('fs').readFile('/Users/dawsoniasillo/Documents/MultiMedia/diasillo25.github.io/field-to-plate/'+f,(e,b)=>{r.writeHead(e?404:200,{'Content-Type':'text/html'});r.end(e?'':b)})}).listen(process.env.PORT||8791,'127.0.0.1')"
+      ],
+      "port": 8791
+    }
+  ]
+}
