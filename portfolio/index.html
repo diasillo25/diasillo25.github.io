@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dawson Iasillo | Portfolio</title>
+  <meta name="description" content="Producing, broadcasting, print writing and investigative reporting by Dawson Iasillo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --wine:#5a1a1c; --wine-2:#7a2b2b; --cream:#f6f1e7; --sand:#e5ddcc; --ivory:#fffdf7; --ink:#1b1514; --muted:#5e524c; --rule:#bfb3a0;
+      --serif:"Instrument Serif","Times New Roman",serif; --sans:"DM Sans",system-ui,sans-serif; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--cream); color:var(--ink); font:1rem/1.65 var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+    a { color:var(--wine); }
+    button { font:inherit; cursor:pointer; color:inherit; }
+    :focus-visible { outline:3px solid #c9785d; outline-offset:3px; }
+    .wrap { max-width:1040px; margin:0 auto; padding:0 22px; }
+    h1,h2,h3 { font-family:var(--serif); font-weight:400; line-height:1.05; margin:0 0 10px; }
+    h2 { font-size:clamp(2.6rem,7vw,4.4rem); text-transform:uppercase; color:var(--wine); }
+    h3 { font-size:1.7rem; }
+    em.i { text-transform:none; }
+
+    .top { background:var(--wine); color:var(--cream); }
+    .top .wrap { display:flex; justify-content:space-between; align-items:center; padding-top:12px; padding-bottom:12px; gap:12px; flex-wrap:wrap; }
+    .top a { color:var(--cream); text-decoration:none; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; margin-left:18px; }
+    .top .logo { font:400 1.5rem var(--serif); letter-spacing:.02em; margin:0; }
+
+    .hero { background:var(--sand); position:relative; text-align:center; padding:26px 16px 0; overflow:hidden; }
+    .hero h1 { font-size:clamp(3.6rem,13.5vw,11rem); color:var(--wine); text-transform:uppercase; line-height:.9; margin:0 0 -.32em; position:relative; z-index:2; pointer-events:none; text-shadow:0 0 24px rgba(229,221,204,.65); }
+    .hero h1 i { text-transform:none; }
+    .portrait { width:min(390px,78vw); margin:0 auto; display:block; aspect-ratio:4/5; object-fit:cover; object-position:50% 32%; border-radius:220px 220px 0 0; }
+    .note { position:absolute; font:400 1.45rem/1.15 var(--serif); text-transform:uppercase; color:var(--wine); max-width:190px; text-align:left; }
+    .note i { display:block; text-transform:none; font-size:1.9rem; }
+    .note.l { left:max(22px,calc(50% - 440px)); top:52%; }
+    .note.r { right:max(22px,calc(50% - 440px)); top:60%; text-align:right; }
+    .pill { display:inline-block; background:var(--wine); color:var(--cream); border:1px solid var(--wine); border-radius:999px; padding:11px 26px; font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; text-decoration:none; transition:background .2s,color .2s; }
+    .pill:hover { background:transparent; color:var(--wine); }
+    .hero .pill { position:absolute; right:max(22px,calc(50% - 440px)); bottom:30px; z-index:3; }
+
+    .marquee { overflow:hidden; white-space:nowrap; background:var(--ink); color:var(--cream); font:400 2.2rem/1 var(--serif); text-transform:uppercase; padding:14px 0; }
+    .marquee div { display:inline-block; animation:slide 28s linear infinite; }
+    .marquee span { margin-right:28px; }
+    .marquee i { text-transform:none; color:#d9a58f; }
+    @keyframes slide { to { transform:translateX(-50%); } }
+
+    .about { display:grid; grid-template-columns:1.4fr 1fr; gap:40px; align-items:center; padding-top:64px; padding-bottom:56px; }
+    .about h2 { font-size:clamp(2.2rem,5.5vw,3.6rem); }
+    .about p { color:var(--muted); max-width:48ch; }
+    .polaroid { background:#fff; padding:12px 12px 44px; width:230px; margin:0 auto; transform:rotate(4deg); box-shadow:0 14px 30px rgba(40,15,10,.18); position:relative; transition:transform .3s; }
+    .polaroid:hover { transform:rotate(-1deg) scale(1.03); }
+    .polaroid::before { content:""; position:absolute; top:-12px; left:75px; width:80px; height:24px; background:rgba(214,196,160,.8); transform:rotate(-5deg); }
+    .polaroid img { width:100%; aspect-ratio:1; object-fit:cover; object-position:50% 33%; transform:none; display:block; }
+    .polaroid figcaption { position:absolute; bottom:6px; left:0; right:0; text-align:center; font:italic 1.35rem var(--serif); }
+    .roles { font:italic 2rem var(--serif); color:var(--wine); min-height:1.5em; margin:0 0 6px; }
+
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); margin-bottom:64px; padding:0; }
+    .stat { background:none; border:0; border-left:1px solid var(--rule); padding:24px 18px; text-align:left; transition:background .25s,color .25s; }
+    .stat:first-child { border-left:0; }
+    .stat b { display:block; font:400 3.3rem/1 var(--serif); color:var(--wine); margin-bottom:6px; }
+    .stat span { font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; display:block; }
+    .stat:hover { background:var(--wine); color:var(--cream); }
+    .stat:hover b { color:var(--cream); }
+
+    nav.tabs { position:sticky; top:0; z-index:5; background:var(--wine); }
+    nav.tabs .wrap { display:flex; justify-content:space-between; overflow-x:auto; }
+    nav.tabs button { flex:1; background:none; border:0; border-bottom:3px solid transparent; padding:14px 10px 11px; color:#e6d3c8; font:400 1.45rem var(--serif); text-transform:uppercase; white-space:nowrap; }
+    nav.tabs button[aria-selected="true"] { color:#fff; border-bottom-color:var(--cream); font-style:italic; }
+
+    .panel { display:grid; grid-template-columns:110px 1fr; animation:rise .45s ease; background:var(--sand); }
+    .panel[hidden] { display:none; }
+    .panel:nth-of-type(3) { background:var(--cream); }
+    .side { writing-mode:vertical-rl; transform:rotate(180deg); justify-self:center; align-self:start; padding:50px 0; font:400 clamp(3.4rem,8vw,6rem)/1 var(--serif); text-transform:uppercase; letter-spacing:.01em; }
+    .body { padding:52px 28px 56px 8px; max-width:880px; min-width:0; }
+    @keyframes rise { from { opacity:0; transform:translateY(18px); } }
+    .intro { color:var(--muted); margin:0 0 24px; max-width:60ch; }
+
+    .flips { border-top:1px solid var(--rule); margin-bottom:34px; counter-reset:n; }
+    .flip { display:grid; grid-template-columns:60px 1fr auto; align-items:center; width:100%; background:none; border:0; border-bottom:1px solid var(--rule); padding:16px 4px; text-align:left; transition:padding .25s; counter-increment:n; }
+    .flip::before { content:"0" counter(n) "."; font:400 1.9rem var(--serif); color:var(--wine); }
+    .flip:hover { padding-left:14px; }
+    .flip strong { font:400 1.6rem var(--serif); text-transform:uppercase; }
+    .flip em { font:normal 1.6rem var(--sans); color:var(--wine); }
+    .flip p { grid-column:2 / -1; margin:6px 0 0; color:var(--muted); animation:rise .3s ease; }
+
+    .video { position:relative; aspect-ratio:16/9; background:var(--ink); overflow:hidden; margin-bottom:18px; border:10px solid #fff; box-shadow:0 14px 30px rgba(40,15,10,.18); }
+    .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .video button { position:absolute; inset:0; width:100%; border:0; color:var(--cream); background:linear-gradient(135deg,var(--wine),#1b1514); display:flex; flex-direction:column; gap:14px; align-items:center; justify-content:center; font:italic 1.8rem var(--serif); }
+    .video button i { width:70px; height:70px; border-radius:50%; border:1px solid var(--cream); display:grid; place-items:center; font-style:normal; font-size:1.3rem; transition:background .2s,color .2s,transform .2s; }
+    .video button:hover i { background:var(--cream); color:var(--wine); transform:scale(1.1); }
+
+    .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .chip { background:transparent; border:1px solid var(--ink); border-radius:999px; padding:7px 18px; font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .chip[aria-pressed="true"] { background:var(--wine); border-color:var(--wine); color:var(--cream); }
+    input[type=search] { width:100%; font:italic 1.3rem var(--serif); padding:10px 2px; border:0; border-bottom:1px solid var(--ink); background:transparent; color:var(--ink); margin-bottom:22px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+    a.story { display:flex; flex-direction:column; justify-content:space-between; min-height:200px; background:var(--ivory); border:1px solid var(--rule); padding:20px; text-decoration:none; color:var(--ink); animation:rise .3s ease; transition:background .25s,color .25s,transform .25s; }
+    a.story:hover { background:var(--wine); color:var(--cream); transform:translateY(-6px) rotate(-1deg); }
+    .story small { font-size:.66rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+    .story h3 { margin:14px 0; }
+    .story span { font:italic 1.2rem var(--serif); }
+
+    #investigative { background:var(--ink); color:var(--cream); }
+    #investigative h2 { color:var(--cream); }
+    #investigative .intro { color:#c9bdb4; }
+    #investigative .chip { border-color:var(--cream); color:var(--cream); }
+    #investigative .chip[aria-pressed="true"] { background:var(--cream); color:var(--ink); }
+    #step { border:1px solid #6a5c55; padding:30px; margin:8px 0 28px; min-height:150px; }
+    #step h3 { font-size:2.6rem; font-style:italic; }
+    #investigative .pill { background:var(--cream); color:var(--ink); border-color:var(--cream); }
+
+    .band { overflow:hidden; white-space:nowrap; font:400 clamp(3rem,9vw,6.5rem)/1.15 var(--serif); text-transform:uppercase; color:var(--wine); padding:14px 0; }
+    .band div { display:inline-block; animation:slide 40s linear infinite reverse; }
+    .band span { margin-right:40px; }
+
+    .quiz { background:var(--wine); color:var(--cream); text-align:center; padding:60px 22px; }
+    .quiz h3 { font-size:clamp(2.2rem,6vw,3.6rem); text-transform:uppercase; }
+    .quiz .filters { justify-content:center; margin:20px 0 14px; }
+    .quiz .chip { border-color:var(--cream); }
+    .quiz .chip[aria-pressed="true"] { background:var(--cream); color:var(--wine); }
+    .quiz a { color:var(--cream); }
+
+    .design { text-align:center; padding:56px 22px; }
+    .design .pill { margin:6px; }
+    footer { background:var(--sand); text-align:center; padding:64px 18px; }
+    footer h2 { font-size:clamp(3rem,10vw,7rem); line-height:.95; }
+
+    @media (max-width:760px) {
+      .note { display:none; }
+      .hero .pill { position:static; display:inline-block; margin:18px 0 22px; }
+      .portrait { margin-top:0; }
+      .about { grid-template-columns:1fr; padding-top:44px; }
+      .stats { grid-template-columns:1fr 1fr; }
+      .stat:nth-child(3) { border-left:0; }
+      .stat:nth-child(n+3) { border-top:1px solid var(--rule); }
+      .panel { grid-template-columns:1fr; }
+      .side { writing-mode:horizontal-tb; transform:none; padding:30px 22px 0; justify-self:start; }
+      .body { padding:20px 22px 40px; }
+      nav.tabs button { font-size:1.2rem; flex:none; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <p class="logo">DAWSON IASILLO</p>
+  <div><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+</div></div>
+
+<header class="hero">
+  <h1>Hi, <i>I’m</i> Dawson</h1>
+  <img class="portrait" src="../images/headshot.jpg" alt="Dawson Iasillo smiling">
+  <p class="note l"><i>executive</i>producer &amp; news anchor</p>
+  <p class="note r"><i>columnist,</i>editor &amp; News21 fellow</p>
+  <a class="pill" href="#work">See my work</a>
+</header>
+
+<div class="marquee" aria-hidden="true"><div><span>Producing</span><span><i>&amp;</i></span><span>Anchoring</span><span><i>&amp;</i></span><span>Writing</span><span><i>&amp;</i></span><span>Investigating</span><span><i>&amp;</i></span><span>Producing</span><span><i>&amp;</i></span><span>Anchoring</span><span><i>&amp;</i></span><span>Writing</span><span><i>&amp;</i></span><span>Investigating</span><span><i>&amp;</i></span><span>Producing</span><span><i>&amp;</i></span><span>Anchoring</span><span><i>&amp;</i></span><span>Writing</span><span><i>&amp;</i></span><span>Investigating</span><span><i>&amp;</i></span><span>Producing</span><span><i>&amp;</i></span><span>Anchoring</span><span><i>&amp;</i></span><span>Writing</span><span><i>&amp;</i></span><span>Investigating</span><span><i>&amp;</i></span></div></div>
+
+<section class="wrap about" id="about">
+  <div>
+    <p class="roles" id="roles">Journalist and producer</p>
+    <h2>A newsroom leader <em class="i">who still</em> chases the story</h2>
+    <p>I study journalism and political science at the University of Nebraska–Lincoln, class of December 2026. I run a newsroom, anchor live broadcasts, write columns and report in the field.</p>
+    <a class="pill" href="mailto:dawsoniasillo@gmail.com">Get in touch</a>
+  </div>
+  <figure class="polaroid"><img src="../images/headshot.jpg" alt=""><figcaption>Lincoln, Nebraska</figcaption></figure>
+</section>
+
+
+<div class="wrap stats">
+  <button class="stat" data-go="producing"><b data-count="130">130+</b><span>people coordinated for 2026 midterm coverage</span></button>
+  <button class="stat" data-go="broadcasting"><b data-count="5">5+</b><span>hours of election coverage executive produced</span></button>
+  <button class="stat" data-go="print"><b data-count="20000">20,000+</b><span>readers reached by my columns</span></button>
+  <button class="stat" data-go="investigative"><b data-count="100">100+</b><span>people interviewed across 10 U.S. cities</span></button>
+</div>
+
+<nav class="tabs" id="work" aria-label="Skills"><div class="wrap" role="tablist">
+  <button role="tab" data-tab="producing">Producing</button>
+  <button role="tab" data-tab="broadcasting">Broadcasting</button>
+  <button role="tab" data-tab="print">Print writing</button>
+  <button role="tab" data-tab="investigative">Investigative</button>
+</div></nav>
+
+<main>
+  <section class="panel" id="producing" role="tabpanel">
+    <div class="side" aria-hidden="true">Produce</div>
+    <div class="body">
+    <h2>Running the show</h2>
+    <p class="intro">Executive Producer of Nebraska Nightly since January 2025. I led Nebraska's largest news coverage of the 2026 midterms. Tap a card to see what the job takes.</p>
+    <div class="flips">
+      <button class="flip" aria-expanded="false" data-more="I assign stories, oversee student reporters and lead newsroom operations."><strong>Lead the newsroom</strong><em aria-hidden="true">+</em></button>
+      <button class="flip" aria-expanded="false" data-more="More than 130 people across three news branches within the college, and more than five hours of coverage."><strong>Election night</strong><em aria-hidden="true">+</em></button>
+      <button class="flip" aria-expanded="false" data-more="I produce and edit broadcasts for air."><strong>Get it on air</strong><em aria-hidden="true">+</em></button>
+      <button class="flip" aria-expanded="false" data-more="I host, record, edit and publish Punctual Politics, a weekly political news podcast, to YouTube and Spotify."><strong>Podcast</strong><em aria-hidden="true">+</em></button>
+    </div>
+    <h3>Listen: Punctual Politics</h3>
+    <div class="video"><button data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=PL5AlbVaN7pM3ZyPdn8zChdH3r0pqs0umq"><i>▶</i>Play the podcast</button></div>
+    <a class="pill" href="https://drive.google.com/drive/folders/1ZwIWnaYoJc7LcM3RCjPM5sGBts9uDI2p?usp=sharing" target="_blank" rel="noopener">See my midterm election coverage ↗</a>
+    </div>
+  </section>
+
+  <section class="panel" id="broadcasting" role="tabpanel" hidden>
+    <div class="side" aria-hidden="true">On Air</div>
+    <div class="body">
+    <h2>On air</h2>
+    <p class="intro">I anchor live newscasts for Nebraska Nightly, write the scripts and report on politics.</p>
+    <div class="video"><button data-embed="https://www.youtube-nocookie.com/embed/zHYFyX7AuAw?start=14575&autoplay=1"><i>▶</i>Watch me anchor</button></div>
+    <a class="pill" href="https://www.youtube.com/live/zHYFyX7AuAw?t=14575" target="_blank" rel="noopener">Open on YouTube ↗</a>
+    <div class="flips" style="margin-top:26px">
+      <button class="flip" aria-expanded="false" data-more="I anchor live newscasts."><strong>Anchoring</strong><em aria-hidden="true">+</em></button>
+      <button class="flip" aria-expanded="false" data-more="I write the scripts that go to broadcast."><strong>Broadcast writing</strong><em aria-hidden="true">+</em></button>
+      <button class="flip" aria-expanded="false" data-more="I conduct exclusive interviews as a political reporter."><strong>Interviews</strong><em aria-hidden="true">+</em></button>
+    </div>
+    </div>
+  </section>
+
+  <section class="panel" id="print" role="tabpanel" hidden>
+    <div class="side" aria-hidden="true">Print</div>
+    <div class="body">
+    <h2>In print</h2>
+    <p class="intro">Senior Opinion Editor and Columnist at the Daily Nebraskan since September 2024, with more than 18 published articles. Winner of 1st Place, National Issue Article, and 3rd Place, Personal Column (2024). Filter or search my stories.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter stories"></div>
+    <input type="search" id="q" placeholder="Search headlines…" aria-label="Search headlines">
+    <div class="grid" id="stories"></div>
+    <p class="intro" id="none" hidden style="margin-top:12px">No stories match. Try another word or filter.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="investigative" role="tabpanel" hidden>
+    <div class="side" aria-hidden="true">Dig</div>
+    <div class="body">
+    <h2>Digging in</h2>
+    <p class="intro">Carnegie-Knight News21 National Fellow in Phoenix, Summer 2026. An investigative reporting project on housing in America. Step through it.</p>
+    <div class="steps" id="steps" role="group" aria-label="News21 steps"></div>
+    <div id="step" aria-live="polite"></div>
+    <p><a class="pill" href="https://152e29eb-b59e-45eb-811b-94340963d9ab.filesusr.com/ugd/462857_b2ab500acfc34831b872b189739e1bc4.pdf" target="_blank" rel="noopener">See my photo portfolio ↗</a></p>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"><div><span>My work</span><span><em class="i">my words</em></span><span>My work</span><span><em class="i">my words</em></span><span>My work</span><span><em class="i">my words</em></span><span>My work</span><span><em class="i">my words</em></span><span>My work</span><span><em class="i">my words</em></span><span>My work</span><span><em class="i">my words</em></span></div></div>
+
+  <div class="quiz">
+    <h3>Hiring? What do you need?</h3>
+    <div class="filters">
+      <button class="chip" aria-pressed="false" data-need="producing">Someone to run a newsroom</button>
+      <button class="chip" aria-pressed="false" data-need="broadcasting">Someone on camera</button>
+      <button class="chip" aria-pressed="false" data-need="print">A writer and editor</button>
+      <button class="chip" aria-pressed="false" data-need="investigative">A reporter who digs</button>
+    </div>
+    <p id="answer" aria-live="polite" style="margin:6px 0 0">Choose one and I'll take you to the proof.</p>
+  </div>
+
+  <div class="design">
+  <h2>Design <em class="i">samples</em></h2>
+  <a class="pill" target="_blank" rel="noopener" href="https://152e29eb-b59e-45eb-811b-94340963d9ab.filesusr.com/ugd/462857_456b0a800d5049e1bb9d1e7d0029f16c.pdf">Layout design ↗</a>
+  <a class="pill" target="_blank" rel="noopener" href="https://152e29eb-b59e-45eb-811b-94340963d9ab.filesusr.com/ugd/462857_187b7e3e3a1d474bb548a17a90ac48df.pdf">InDesign ↗</a>
+  <a class="pill" target="_blank" rel="noopener" href="https://152e29eb-b59e-45eb-811b-94340963d9ab.filesusr.com/ugd/462857_33c446ec9fe84e3fa030e5f36b7c8d7a.pdf">Illustrator ↗</a>
+  </div>
+</main>
+
+<footer id="contact">
+  <h2>Let’s <em class="i">talk</em></h2>
+  <a class="pill" href="mailto:dawsoniasillo@gmail.com">dawsoniasillo@gmail.com</a>
+</footer>
+
+<script>
+(function () {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DN = "https://www.dailynebraskan.com/";
+  const STORIES = [
+    { t: "No light, no voice, no rights", d: "April 2025", c: "Opinion", u: "opinion/opinion-no-light-no-voice-no-rights/article_4e3ccf06-17f9-4557-adde-1c5e84f888ea.html" },
+    { t: "Crisis in the Cornhusker State", d: "September 2025", c: "Opinion", u: "opinion/opinion-crisis-in-the-cornhusker-state/article_6547fb5d-8d1e-4897-a758-8be5a5ff0e55.html" },
+    { t: "Silence is betrayal", d: "January 2026", c: "Opinion", u: "opinion/column-silence-is-betrayal/article_442c20d4-8c00-484f-8b19-28e77a6b14bf.html" },
+    { t: "Immigrants are not just numbers", d: "January 2025", c: "Opinion", u: "opinion/opinion-immigrants-are-not-just-numbers/article_29b1f8fe-ddd1-11ef-b2e5-8bec5cd015a7.html" },
+    { t: "Behind the interview: my conversation with CNN's Jeff Zeleny", d: "April 2025", c: "Interview", u: "opinion/behind-the-interview-my-conversation-with-cnns-jeff-zeleny/article_501a79a3-14b3-4c1c-abac-f18ceedecea5.html" },
+    { t: "Jill Lamkins gives back to her home at UNL", d: "March 2026", c: "Feature", u: "jill-lamkins-gives-back-to-her-home-at-unl/article_30f6f5b9-6f02-4af7-8fac-225e86428fca.html" }
+  ];
+  const STEPS = [
+    ["Selected", "One of about 21 student journalists chosen nationally for the summer fellowship."],
+    ["In the field", "Spoke with more than 100 people across 10 U.S. cities about housing."],
+    ["The people", "Profiled people who have faced homelessness."],
+    ["The work", "Compiled those profiles into a series of photo essays."]
+  ];
+  const NEEDS = {
+    producing: "I executive produced election coverage with more than 130 people.",
+    broadcasting: "I anchor live newscasts and write the scripts.",
+    print: "I've published 18+ articles and edit and fact-check other writers.",
+    investigative: "I reported on housing in 10 cities as a News21 fellow."
+  };
+  const tabs = $$("[data-tab]");
+
+  function show(id, scroll) {
+    tabs.forEach(b => { const on = b.dataset.tab === id; b.setAttribute("aria-selected", on); });
+    $$(".panel").forEach(p => {
+      p.hidden = p.id !== id;
+      // stop video or audio in tabs that are no longer visible
+      if (p.hidden) p.querySelectorAll(".video iframe").forEach(f => f.replaceWith(f.facade));
+    });
+    if (scroll) $("#work").scrollIntoView();
+  }
+  tabs.forEach((b, i) => {
+    b.addEventListener("click", () => show(b.dataset.tab));
+    b.addEventListener("keydown", e => {
+      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (k) { const n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); show(n.dataset.tab); }
+    });
+  });
+  $$("[data-go]").forEach(b => b.addEventListener("click", () => show(b.dataset.go, true)));
+
+  $$(".flip").forEach(b => b.addEventListener("click", () => {
+    const open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", open);
+    b.querySelector("em").textContent = open ? "−" : "+";
+    const p = b.querySelector("p");
+    if (open) { const n = document.createElement("p"); n.textContent = b.dataset.more; b.appendChild(n); }
+    else if (p) p.remove();
+  }));
+
+  $$("[data-embed]").forEach(b => b.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = b.dataset.embed; f.title = b.textContent.slice(1);
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
+    f.facade = b;
+    b.replaceWith(f);
+  }));
+
+  let cat = "All";
+  function drawStories() {
+    const q = $("#q").value.trim().toLowerCase();
+    const list = STORIES.filter(s => (cat === "All" || s.c === cat) && s.t.toLowerCase().includes(q));
+    $("#stories").innerHTML = list.map(s => `<a class="story" href="${DN + s.u}" target="_blank" rel="noopener"><small>${s.c} · ${s.d}</small><h3>${s.t}</h3><span>Read ↗</span></a>`).join("");
+    $("#none").hidden = list.length > 0;
+  }
+  ["All", "Opinion", "Interview", "Feature"].forEach(c => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = c; b.setAttribute("aria-pressed", c === cat);
+    b.addEventListener("click", () => {
+      cat = c;
+      $$("#filters .chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+      drawStories();
+    });
+    $("#filters").appendChild(b);
+  });
+  $("#q").addEventListener("input", drawStories);
+  drawStories();
+
+  function step(i) {
+    $$("#steps .chip").forEach((x, j) => x.setAttribute("aria-pressed", i === j));
+    $("#step").innerHTML = `<h3>${STEPS[i][0]}</h3><p style="margin:0">${STEPS[i][1]}</p>`;
+  }
+  STEPS.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = `${i + 1}. ${s[0]}`;
+    b.addEventListener("click", () => step(i));
+    $("#steps").appendChild(b);
+  });
+  step(0);
+
+  $$("[data-need]").forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.need;
+    $$("[data-need]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $("#answer").innerHTML = `${NEEDS[id]} <a href="#work">See the work ↑</a>`;
+    show(id);
+  }));
+
+  // rotating role line
+  const roles = ["Executive producer", "News anchor", "Columnist and editor", "Investigative reporter"];
+  if (!calm) { let r = 0; $("#roles").textContent = roles[0]; setInterval(() => { r = (r + 1) % roles.length; $("#roles").textContent = roles[r]; }, 2200); }
+  else $("#roles").textContent = roles.join(" · ");
+
+  // count-up numbers
+  if (!calm) $$("[data-count]").forEach(el => {
+    const end = +el.dataset.count, t0 = performance.now();
+    (function tick(t) {
+      const k = Math.min(1, Math.max(0, (t - t0) / 1200));
+      el.textContent = Math.round(end * k).toLocaleString("en-US") + "+";
+      if (k < 1) requestAnimationFrame(tick);
+    })(t0);
+  });
+
+  show("producing");
+})();
+</script>
+</body>
+</html>
