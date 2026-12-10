@@ -127,7 +127,30 @@
     footer { background:var(--sand); text-align:center; padding:64px 18px; }
     footer h2 { font-size:clamp(3rem,10vw,7rem); line-height:.95; }
 
+    .dn { background:var(--wine); color:var(--cream); padding:68px 0 72px; }
+    .dn h2 { color:var(--cream); font-size:clamp(3rem,10vw,6.8rem); text-align:center; line-height:.95; }
+    .dn .kick { text-align:center; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; margin:0 0 10px; }
+    .dn .lead { text-align:center; max-width:58ch; margin:14px auto 36px; color:#ecdcd2; }
+    .dn-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .dn-card { background:var(--cream); color:var(--ink); padding:24px; }
+    .dn-card h3 { text-transform:uppercase; color:var(--wine); }
+    .dn-card p { margin:0; color:var(--muted); }
+    .awards { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin:34px 0; }
+    .award { border:1px solid var(--cream); border-radius:50%; width:170px; height:170px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:14px; transition:transform .3s,background .3s,color .3s; }
+    .award:hover { transform:rotate(-6deg) scale(1.05); background:var(--cream); color:var(--wine); }
+    .award b { font:italic 400 2.3rem/1 var(--serif); }
+    .award span { font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; margin-top:6px; }
+    .center { text-align:center; }
+    .dn .pill { background:var(--cream); color:var(--wine); border-color:var(--cream); }
+    .resume { padding-top:68px; padding-bottom:24px; }
+    .resume h2 { text-align:center; margin-bottom:28px; }
+    .resume .flip strong small { display:block; font:700 .68rem var(--sans); letter-spacing:.12em; color:var(--muted); margin-top:2px; }
+    .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; padding:20px 0 30px; }
+    .cols h3 { text-transform:uppercase; color:var(--wine); border-bottom:1px solid var(--rule); padding-bottom:8px; }
+    .cols ul { list-style:none; padding:0; margin:0; }
+    .cols li { padding:5px 0; }
     @media (max-width:760px) {
+      .dn-grid, .cols { grid-template-columns:1fr; }
       .note { display:none; }
       .hero .pill { position:static; display:inline-block; margin:18px 0 22px; }
       .portrait { margin-top:0; }
@@ -147,7 +170,7 @@
 
 <div class="top"><div class="wrap">
   <p class="logo">DAWSON IASILLO</p>
-  <div><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+  <div><a href="#about">About</a><a href="#dn">Daily Nebraskan</a><a href="#resume">Résumé</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
 </div></div>
 
 <header class="hero">
@@ -177,6 +200,26 @@
   <button class="stat" data-go="print"><b data-count="20000">20,000+</b><span>readers reached by my columns</span></button>
   <button class="stat" data-go="investigative"><b data-count="100">100+</b><span>people interviewed across 10 U.S. cities</span></button>
 </div>
+
+<section class="dn" id="dn">
+  <div class="wrap">
+    <p class="kick">Senior Opinion Editor &amp; Columnist · September 2024 – present</p>
+    <h2>The Daily <em class="i">Nebraskan</em></h2>
+    <p class="lead">I write weekly opinion columns, edit other writers' work and help make the calls in the newsroom. More than 18 published articles, reaching 20,000+ readers.</p>
+    <div class="dn-grid">
+      <div class="dn-card"><h3>Write</h3><p>Weekly opinion columns, backed by credible sources.</p></div>
+      <div class="dn-card"><h3>Edit</h3><p>I edit and fact-check submissions before they publish.</p></div>
+      <div class="dn-card"><h3>Respond</h3><p>I manage responses to controversial pieces.</p></div>
+      <div class="dn-card"><h3>Lead</h3><p>I assist senior editorial staff with newsroom decision-making.</p></div>
+    </div>
+    <div class="awards">
+      <div class="award"><b>1st</b><span>Place, National Issue Article, 2024</span></div>
+      <div class="award"><b>3rd</b><span>Place, Personal Column, 2024</span></div>
+      <div class="award"><b>2x</b><span>Nominated for semester writing awards</span></div>
+    </div>
+    <p class="center"><a class="pill" href="#work" data-go="print">Read my stories</a></p>
+  </div>
+</section>
 
 <nav class="tabs" id="work" aria-label="Skills"><div class="wrap" role="tablist">
   <button role="tab" data-tab="producing">Producing</button>
@@ -241,6 +284,25 @@
     </div>
   </section>
 
+  <section class="wrap resume" id="resume">
+    <h2>The <em class="i">full</em> résumé</h2>
+    <div class="flips">
+      <button class="flip" aria-expanded="false" data-more="I lead newsroom operations, assign stories, oversee student reporters, anchor live newscasts, write scripts, conduct exclusive interviews, and produce and edit broadcasts. Executive producer for 5+ hours of 2026 midterm coverage with 130+ people."><strong>Nebraska Nightly<small>Executive Producer, Political Reporter &amp; Anchor · Jan 2025 – present</small></strong><em aria-hidden="true">+</em></button>
+      <button class="flip" aria-expanded="false" data-more="I write weekly columns, edit and fact-check submissions, manage responses to controversial pieces and assist senior editorial staff with newsroom decisions."><strong>Daily Nebraskan<small>Senior Opinion Editor &amp; Columnist · Sept 2024 – present</small></strong><em aria-hidden="true">+</em></button>
+      <button class="flip" aria-expanded="false" data-more="Investigative reporting on housing in America. I spoke with 100+ people across 10 U.S. cities and compiled photo essays profiling people who have faced homelessness."><strong>Carnegie-Knight News21<small>National Fellow · Phoenix · Summer 2026</small></strong><em aria-hidden="true">+</em></button>
+      <button class="flip" aria-expanded="false" data-more="I host and produce a weekly political news podcast, and record, edit and publish episodes to YouTube and Spotify."><strong>Punctual Politics<small>Podcast Host · Aug 2025 – present</small></strong><em aria-hidden="true">+</em></button>
+      <button class="flip" aria-expanded="false" data-more="I recruit prospective students, represent the College of Journalism and Mass Communications, coordinate and market upcoming events, and teach journalism workshops to high school students."><strong>COJMC Ambassador<small>University of Nebraska–Lincoln · Oct 2025 – present</small></strong><em aria-hidden="true">+</em></button>
+      <button class="flip" aria-expanded="false" data-more="I coordinate campaign events and outreach, manage phone banking (75–100 calls per session), assist with social media strategy, and opened and staffed a new campaign office in Scottsbluff."><strong>Osborn for Senate<small>Lead Intern Manager · Aug 2024 – present</small></strong><em aria-hidden="true">+</em></button>
+      <button class="flip" aria-expanded="false" data-more="I coordinated speaker outreach for DemocracyFest 2025 and promoted the organization on college campuses nationwide."><strong>Dream for America<small>Communications Manager · Remote · April – Aug 2025</small></strong><em aria-hidden="true">+</em></button>
+      <button class="flip" aria-expanded="false" data-more="I wrote detailed summaries of Nebraska Unicameral hearings for lobbyists, building policy analysis and networking experience."><strong>Kissel, Kohout, ES Associates<small>Legislative Notetaker · Lincoln</small></strong><em aria-hidden="true">+</em></button>
+    </div>
+    <div class="cols">
+      <div><h3>Education</h3><ul><li><b>University of Nebraska–Lincoln</b><br>B.A. Journalism &amp; Political Science<br>December 2026 · GPA 3.5</li><li><b>Scottsbluff High School</b><br>2023 · GPA 3.85</li></ul></div>
+      <div><h3>Awards</h3><ul><li>Nebraska State Journalism Competition, Editorial State Champion</li><li>Susan B. Anthony Award</li><li>George Mason University Invitational Nominee</li><li>Sandy &amp; Larry Lutz Reporting Scholarship</li><li>Chloe &amp; Emil Reutzel Scholarship</li><li>Miller Family Leadership Scholarship</li><li>P.E.O. STAR Scholarship</li><li>Husker Power Scholarship</li></ul></div>
+      <div><h3>Skills</h3><ul><li>Political reporting</li><li>Broadcast writing</li><li>Editing &amp; fact-checking</li><li>Interviewing</li><li>Podcast production</li><li>Campaign communications</li><li>Newsroom leadership</li></ul></div>
+    </div>
+  </section>
+
   <div class="band" aria-hidden="true"><div><span>My work</span><span><em class="i">my words</em></span><span>My work</span><span><em class="i">my words</em></span><span>My work</span><span><em class="i">my words</em></span><span>My work</span><span><em class="i">my words</em></span><span>My work</span><span><em class="i">my words</em></span><span>My work</span><span><em class="i">my words</em></span></div></div>
 
   <div class="quiz">
@@ -278,6 +340,8 @@
     { t: "Silence is betrayal", d: "January 2026", c: "Opinion", u: "opinion/column-silence-is-betrayal/article_442c20d4-8c00-484f-8b19-28e77a6b14bf.html" },
     { t: "Immigrants are not just numbers", d: "January 2025", c: "Opinion", u: "opinion/opinion-immigrants-are-not-just-numbers/article_29b1f8fe-ddd1-11ef-b2e5-8bec5cd015a7.html" },
     { t: "Behind the interview: my conversation with CNN's Jeff Zeleny", d: "April 2025", c: "Interview", u: "opinion/behind-the-interview-my-conversation-with-cnns-jeff-zeleny/article_501a79a3-14b3-4c1c-abac-f18ceedecea5.html" },
+    { t: "The cost of staying quiet", d: "October 2025", c: "Opinion", u: "opinion/columns/column-the-cost-of-staying-quiet/article_8e0e43e7-4a64-4f49-b39f-a2c5b5b36fe8.html" },
+    { t: "The truths of immigration", d: "November 2024", c: "Opinion", u: "opinion/opinion-the-truths-of-immigration/article_dcdff0cc-a6d4-11ef-ba3f-6b69f56925b2.html" },
     { t: "Jill Lamkins gives back to her home at UNL", d: "March 2026", c: "Feature", u: "jill-lamkins-gives-back-to-her-home-at-unl/article_30f6f5b9-6f02-4af7-8fac-225e86428fca.html" }
   ];
   const STEPS = [
@@ -310,7 +374,7 @@
       if (k) { const n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); show(n.dataset.tab); }
     });
   });
-  $$("[data-go]").forEach(b => b.addEventListener("click", () => show(b.dataset.go, true)));
+  $$("[data-go]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); show(b.dataset.go, true); }));
 
   $$(".flip").forEach(b => b.addEventListener("click", () => {
     const open = b.getAttribute("aria-expanded") !== "true";
