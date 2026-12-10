@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nebraska 2026 Senate Results: Ricketts vs. Prior GOP Benchmarks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-muted: #f3f1ec;
+      --border: #e4e0d8;
+      --border-strong: #cfc9be;
+      --ink: #18181b;
+      --ink-secondary: #52525b;
+      --ink-muted: #71717a;
+      --gop-red: #b91c1c;
+      --gop-red-soft: #fee2e2;
+      --gop-dark: #7f1d1d;
+      --shift-neg: #c2410c;
+      --shift-neg-bg: #ffedd5;
+      --shift-pos: #15803d;
+      --shift-pos-bg: #dcfce7;
+      --pres-slate: #334155;
+      --sen-amber: #b45309;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+      --shadow-md: 0 4px 12px rgba(24, 24, 27, 0.08);
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header / Editorial Masthead */
+    .masthead {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gop-red);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      line-height: 1.12;
+      margin: 0 0 12px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .dek {
+      font-size: 1.05rem;
+      color: var(--ink-secondary);
+      max-width: 780px;
+      margin: 0;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .kpi-value.neg {
+      color: var(--shift-neg);
+    }
+
+    .kpi-value.gop {
+      color: var(--gop-red);
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      margin-top: 5px;
+    }
+
+    /* County Search & Spotlight */
+    .spotlight-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .search-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .search-title {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .search-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      max-width: 540px;
+    }
+
+    .search-box-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 36px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--ink);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: var(--surface);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1;
+      padding: 4px 6px;
+      border-radius: 4px;
+      display: none;
+    }
+
+    .clear-btn:hover {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .autocomplete-list {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
+      max-height: 240px;
+      overflow-y: auto;
+      z-index: 30;
+      display: none;
+    }
+
+    .autocomplete-item {
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--surface-muted);
+    }
+
+    .autocomplete-item:last-child {
+      border-bottom: none;
+    }
+
+    .autocomplete-item:hover,
+    .autocomplete-item.active {
+      background: var(--accent-soft);
+    }
+
+    .quick-picks {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .quick-label {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-right: 4px;
+    }
+
+    .chip {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      border-color: var(--ink-muted);
+      color: var(--ink);
+    }
+
+    .chip.selected {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Spotlight Detail Card */
+    .spotlight-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+
+    .spotlight-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spotlight-county {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .spotlight-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    .badge.neg {
+      background: var(--shift-neg-bg);
+      color: var(--shift-neg);
+    }
+
+    .badge.pos {
+      background: var(--shift-pos-bg);
+      color: var(--shift-pos);
+    }
+
+    .badge.neutral {
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+    }
+
+    .spotlight-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .metric-box-label {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-box-val {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 4px 0 2px;
+    }
+
+    .metric-box-note {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Comparison Bars inside Spotlight */
+    .bar-compare {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 64px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .bar-row-label {
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .bar-track {
+      height: 12px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .bar-fill.ricketts {
+      background: var(--gop-red);
+    }
+
+    .bar-fill.senate {
+      background: var(--sen-amber);
+    }
+
+    .bar-fill.pres {
+      background: var(--pres-slate);
+    }
+
+    .bar-val {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-weight: 600;
+      text-align: right;
+      font-size: 0.84rem;
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0 0 3px;
+    }
+
+    .panel-sub {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    svg.chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(24, 24, 27, 0.95);
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      box-shadow: var(--shadow-md);
+      z-index: 50;
+      display: none;
+      max-width: 250px;
+    }
+
+    .chart-tooltip strong {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 3px;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+      margin-top: 8px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Table Section */
+    .table-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .table-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-muted);
+    }
+
+    .table-meta {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      text-align: left;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-muted);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    thead th:hover {
+      background: #eae6dd;
+    }
+
+    thead th.num,
+    tbody td.num {
+      text-align: right;
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--surface-muted);
+      vertical-align: middle;
+    }
+
+    tbody td.num {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.84rem;
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    tbody tr:hover {
+      background: #f8f6f1;
+    }
+
+    tbody tr.selected-row {
+      background: var(--accent-soft);
+    }
+
+    .sort-arrow {
+      display: inline-block;
+      margin-left: 4px;
+      color: var(--ink-muted);
+      font-size: 0.72rem;
+    }
+
+    .pill-val {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .pill-val.neg {
+      background: var(--shift-neg-bg);
+      color: var(--shift-neg);
+    }
+
+    .pill-val.pos {
+      background: var(--shift-pos-bg);
+      color: var(--shift-pos);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--ink-muted);
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+      .spotlight-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .bar-row {
+        grid-template-columns: 130px 1fr 56px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="masthead">
+      <div class="eyebrow">Nebraska 2026 Senate Election Analysis</div>
+      <h1>Pete Ricketts Won Nebraska, But Trailed Prior GOP Benchmarks in Nearly Every County</h1>
+      <p class="dek">
+        An interactive breakdown of all 93 Nebraska counties comparing Pete Ricketts’ 2026 U.S. Senate vote share against historical GOP Senate averages and President Trump’s GOP presidential baseline.
+      </p>
+    </header>
+
+    <!-- Summary KPIs -->
+    <section class="kpi-grid" aria-label="Statewide summary metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Avg. Gap vs. Prior Senate</div>
+        <div class="kpi-value neg" id="kpi-senate-shift">-6.17 pts</div>
+        <div class="kpi-sub">Unweighted 93-county mean (median -6.22)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg. Gap vs. Trump Baseline</div>
+        <div class="kpi-value neg" id="kpi-pres-gap">-7.86 pts</div>
+        <div class="kpi-sub">Trailed GOP presidential avg. in all 93 counties</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Counties Trailing Prior Senate</div>
+        <div class="kpi-value gop" id="kpi-trailing-count">92 of 93</div>
+        <div class="kpi-sub">Only Blaine County (+0.14 pts) ticked upward</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Sharpest Senate Drop</div>
+        <div class="kpi-value neg" id="kpi-sharpest-drop">-12.95 pts</div>
+        <div class="kpi-sub">Sarpy County (44.90% vs. 57.85% prior avg.)</div>
+      </div>
+    </section>
+
+    <!-- County Search & Spotlight -->
+    <section class="spotlight-section" aria-label="County search and spotlight">
+      <div class="search-header">
+        <h2 class="search-title">Find Your County</h2>
+        <div class="search-controls">
+          <div class="search-box-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="county-search"
+              class="search-input"
+              placeholder="Search county (e.g. Douglas, Sarpy, Lancaster)..."
+              autocomplete="off"
+              aria-label="Search for a Nebraska county"
+            />
+            <button type="button" id="clear-search" class="clear-btn" aria-label="Clear search">&times;</button>
+            <div id="autocomplete-list" class="autocomplete-list" role="listbox"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-picks" aria-label="Notable counties">
+        <span class="quick-label">Notable counties:</span>
+        <button type="button" class="chip" data-county="Douglas">Douglas (Omaha)</button>
+        <button type="button" class="chip" data-county="Lancaster">Lancaster (Lincoln)</button>
+        <button type="button" class="chip" data-county="Sarpy">Sarpy (Sharpest drop)</button>
+        <button type="button" class="chip" data-county="Blaine">Blaine (Only gain)</button>
+        <button type="button" class="chip" data-county="Box Butte">Box Butte (Biggest Trump gap)</button>
+        <button type="button" class="chip" data-county="Thurston">Thurston</button>
+      </div>
+
+      <div class="spotlight-card" id="spotlight-card">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts-grid" aria-label="Interactive visualizations">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Ricketts vs. GOP Benchmark by County</h2>
+            <p class="panel-sub" id="scatter-sub">Counties below the diagonal line gave Ricketts a smaller share than prior GOP Senate candidates.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Select benchmark axis">
+            <button type="button" class="active" data-scatter-mode="senate">vs. Prior Senate</button>
+            <button type="button" data-scatter-mode="pres">vs. Trump Baseline</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg id="scatter-svg" class="chart-svg" viewBox="0 0 560 360" role="img" aria-label="Scatter plot comparing Ricketts vote share against historical GOP benchmark"></svg>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-dot" style="background: var(--shift-neg);"></span> Trailed benchmark</span>
+          <span class="legend-item"><span class="legend-dot" style="background: var(--shift-pos);"></span> Beat benchmark</span>
+          <span class="legend-item"><span class="legend-dot" style="background: var(--accent); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent);"></span> Selected county</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Biggest &amp; Smallest Gaps</h2>
+            <p class="panel-sub" id="bar-sub">Top 8 steepest drops and top 4 closest/positive counties vs. prior Senate avg.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Select gap metric">
+            <button type="button" class="active" data-bar-mode="senate">Senate Gap</button>
+            <button type="button" data-bar-mode="pres">Trump Gap</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg id="bar-svg" class="chart-svg" viewBox="0 0 440 360" role="img" aria-label="Bar chart of largest and smallest county gaps"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Data Table -->
+    <section class="table-section" aria-label="Full 93-county data table">
+      <div class="panel-header" style="margin-bottom: 12px;">
+        <div>
+          <h2 class="panel-title">All 93 Nebraska Counties</h2>
+          <p class="panel-sub">Click any column header to sort, or click a county row to inspect it above. Search box above also filters this table.</p>
+        </div>
+        <div class="table-actions">
+          <button type="button" id="download-csv" class="btn-outline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="table-toolbar">
+        <div class="filter-pills" role="group" aria-label="Filter counties">
+          <button type="button" class="chip selected" data-filter="all">All Counties (93)</button>
+          <button type="button" class="chip" data-filter="under50">Ricketts &lt; 50% (5)</button>
+          <button type="button" class="chip" data-filter="bigdrop">Drop &gt; 9 pts vs. Senate (15)</button>
+          <button type="button" class="chip" data-filter="positive">Outperformed Senate (1)</button>
+        </div>
+        <div class="table-meta" id="table-count">Showing 93 of 93 counties</div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="jurisdiction">County <span class="sort-arrow"></span></th>
+              <th class="num" data-sort="percent_ricketts">Ricketts 2026 <span class="sort-arrow"></span></th>
+              <th class="num" data-sort="avg_pct_gop_senate">Prior GOP Senate <span class="sort-arrow"></span></th>
+              <th class="num" data-sort="gop_shift_senate">Gap vs. Senate <span class="sort-arrow">▲</span></th>
+              <th class="num" data-sort="avg_pct_gop_presidential">Trump / GOP Pres <span class="sort-arrow"></span></th>
+              <th class="num" data-sort="gap_vs_pres">Gap vs. Trump <span class="sort-arrow"></span></th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Source: User-provided <code>nebraska_2026_senate_results.csv</code> covering all 93 Nebraska counties. "Gap vs. Senate" equals <code>percent_ricketts - avg_pct_gop_senate</code>; "Gap vs. Trump" equals <code>percent_ricketts - avg_pct_gop_presidential</code>. Averages shown in summary cards are unweighted county means.
+    </footer>
+  </div>
+
+  <div id="chart-tooltip" class="chart-tooltip" role="status" aria-live="polite"></div>
+
+  <script>
+    const RAW_CSV = `jurisdiction,avg_pct_gop_presidential,avg_pct_gop_senate,percent_ricketts,gop_shift_senate
+Blaine,87.0035867075753,81.21322392519131,81.35593220338984,0.14270827819852627
+Keya Paha,90.06214153550461,86.62227324130133,86.41686182669788,-0.20541141460344647
+McPherson,91.54024182785834,88.55342869946436,87.82608695652175,-0.7273417429426132
+Banner,88.70486608693386,85.0015113568207,83.7579617834395,-1.2435495733812019
+Hayes,93.17984386108337,90.01406691377039,88.7434554973822,-1.270611416388192
+Holt,85.75297487142174,79.34605925220882,77.22301474084641,-2.1230445113624086
+Grant,93.26750179481061,90.95832205166293,88.7719298245614,-2.1863922271015355
+Howard,78.68758846719146,75.36863467512293,73.16538882803944,-2.203245847083494
+Cherry,86.14015569994042,80.85555868542049,78.6181520850368,-2.237406600383693
+Logan,90.42620061552668,87.89210187367475,85.62691131498471,-2.265190558690037
+Antelope,85.72536086296842,82.16901332294663,79.37956204379562,-2.7894512791510095
+Franklin,82.61607455790529,80.59773135588291,77.57774140752865,-3.019989948354265
+Arthur,91.29719287800002,86.72865877778908,83.6283185840708,-3.1003401937182815
+Garfield,86.09760789388478,84.41469663601606,80.8252427184466,-3.5894539175694575
+Sherman,76.76867982272465,72.86784555701024,69.26010678871091,-3.6077387682993276
+Boyd,86.5517369038677,83.86969932715142,80.15783540022548,-3.7118639269259432
+Deuel,83.19583953939868,80.74299785801742,77.02182284980744,-3.7211750082099826
+Hooker,85.5388765380926,82.29920870938224,78.57142857142857,-3.7277801379536726
+Frontier,84.8077133499567,82.06160751849332,78.3229259589652,-3.7386815595281178
+Webster,80.16962658693053,77.64538649414861,73.73887240356083,-3.906514090587777
+Harlan,82.86665979575942,80.03500563461593,76.03129445234708,-4.0037111822688445
+Pierce,85.94543076563419,83.62006352414627,79.57405614714425,-4.046007377002027
+Rock,87.89094252692621,86.34951692984801,82.0979020979021,-4.251614831945915
+Custer,84.362528942975,82.16592389998966,77.79783393501805,-4.368089964971617
+Thomas,88.12394102095016,84.00781034429897,79.62382445141067,-4.383985892888305
+Dixon,75.67414370738959,74.62307569522781,69.69563299514778,-4.927442700080036
+Loup,82.70139387558795,82.19261142482266,76.99115044247787,-5.201460982344784
+Polk,79.68630580262294,78.1042861214029,72.86384976525821,-5.240436356144684
+Wheeler,85.13186732078876,82.75025988166479,77.49360613810742,-5.256653743557365
+Clay,79.8179806288806,76.82231427005509,71.56348373557188,-5.258830534483209
+Greeley,80.57226614255558,78.0476809465492,72.77227722772277,-5.275403718826439
+Boone,81.1938092955145,78.94162512958603,73.5688185140073,-5.372806615578725
+Sioux,86.43822240726422,84.40221006332077,79,-5.402210063320766
+Knox,79.09540754547417,77.77143228183289,72.32551872810564,-5.445913553727252
+Nuckolls,80.00258135581859,78.49143629981982,72.9020979020979,-5.589338397721917
+Brown,86.8892521791822,83.78983019777243,78.11764705882352,-5.67218313894891
+Phelps,82.72220164388892,80.49341068179857,74.73767051416579,-5.75574016763278
+Thayer,77.67623379811043,76.83077258192114,71.05850826261724,-5.7722643193039005
+Valley,81.06074612667098,78.93388795042114,73.08546059933407,-5.848427351087068
+Nance,78.5048387414685,75.2028931100837,69.35123042505593,-5.851662685027776
+Furnas,83.22625560953854,80.81000595017096,74.92462311557789,-5.885382834593074
+Red Willow,82.85458971588697,79.82448255934919,73.92529950669486,-5.899183052654337
+Butler,78.26450379330684,76.1133329354611,70.1534170153417,-5.9599159201194
+Gosper,79.68022807080202,81.03668539073662,74.972191323693,-6.064494067043626
+Seward,70.51702582139994,70.09842790475768,64.03240802231373,-6.066019882443953
+Morrill,82.51781854289318,78.63997318768907,72.48023715415019,-6.159736033538877
+Hamilton,77.41838879704208,76.65440480845686,70.43938348286174,-6.215021325595117
+Cedar,82.33322454255038,81.47557616696425,75.2492968550243,-6.2262793119399475
+Kearney,77.68003546035492,76.97933372392477,70.56798623063683,-6.411347493287934
+Lincoln,76.07944362645583,73.27538881897274,66.78728760226558,-6.4881012167071646
+Sheridan,84.78451917284818,80.88874230609576,74.3142144638404,-6.574527842255364
+Hitchcock,86.03211357488243,82.14646748751551,75.53688141923436,-6.609586068281146
+Cheyenne,79.5801783961006,77.17635105664961,70.54834905660378,-6.628002000045825
+Stanton,80.48008751668449,78.92029767369868,72.25150602409639,-6.668791649602298
+Dundy,87.81293257591697,85.01711949650401,78.33089311859443,-6.686226377909577
+Fillmore,74.63834862114523,73.56360062333489,66.86291000841042,-6.7006906149244685
+Cuming,78.20603335414641,79.86293510992331,73.09782608695652,-6.765109022966797
+Keith,80.82324572089941,78.61317561175461,71.8184514980718,-6.794724113682818
+Thurston,50.84794341052085,53.20176725743704,46.21848739495798,-6.983279862479058
+Adams,69.15760244654226,67.43380285865884,60.44951966648541,-6.984283192173429
+Chase,87.35031277523431,85.68962108694461,78.65972674040339,-7.0298943465412265
+Garden,83.41200627537837,81.72231127766098,74.69204927211646,-7.030262005544515
+Richardson,73.9558914549652,71.48473490220718,64.44296197464978,-7.041772927557403
+Merrick,79.46186071921574,78.53204235683211,71.40017040613462,-7.131871950697487
+Gage,66.35396475316766,64.64965408566646,57.383917141859655,-7.2657369438068
+Madison,75.56783994638543,74.9522775740234,67.66960679251504,-7.282670781508358
+Pawnee,75.5618364942257,72.30668794894368,64.80836236933798,-7.498325579605691
+York,74.24775613759037,73.95289173874475,66.39481000926783,-7.558081729476925
+Buffalo,70.19909572435282,69.67305003830765,62.03511323498857,-7.637936803319079
+Kimball,81.75800241750088,79.90536093039145,72.20496894409938,-7.700391986292075
+Jefferson,70.20917678373345,69.72796111738013,61.86685962373372,-7.861101493646416
+Saunders,71.04674837364549,70.4967461324732,62.589194699286445,-7.907551433186761
+Platte,77.27194285657927,77.06640872401304,69.02552204176334,-8.040886682249706
+Saline,62.384310769612306,60.10856772879158,52.010605391073796,-8.097962337717782
+Hall,66.49876440763612,65.46808372229785,57.267457907811206,-8.200625814486642
+Lancaster,45.516337254010644,46.49866517500449,38.0779632489317,-8.420701926072788
+Burt,69.11433548644476,69.8165980510481,61.343133979285,-8.473464071763104
+Washington,69.20739173606223,70.4734718523674,61.67992561215001,-8.793546240217388
+Cass,66.29624189995137,66.30297852266573,57.16456978806046,-9.138408734605264
+Scotts Bluff,71.33904245828899,69.8403421153397,60.53285359376338,-9.307488521576317
+Otoe,67.15811180007067,67.43446964182031,58.106856084002466,-9.327613557817848
+Johnson,67.33568863781115,66.7416852495521,57.14285714285714,-9.598828106694967
+Nemaha,69.57495157350475,70.13556568972244,60.42044218919899,-9.715123500523454
+Dakota,59.75754737924473,59.66702273694597,49.929591631462486,-9.73743110548348
+Perkins,84.87303004734055,83.40877908416489,73.66609294320138,-9.742686140963514
+Wayne,72.35941882469295,72.86889163622675,62.84251731406203,-10.02637432216472
+Dawes,71.26417626371666,70.49510990698063,60.323101777059776,-10.172008129920854
+Dawson,71.44965543842315,71.29575955917848,60.9936268829664,-10.302132676212075
+Douglas,43.995867715950524,47.09750137424798,36.56325801097919,-10.534243363268793
+Box Butte,75.97826280445618,73.62008141347947,62.60094681147312,-11.019134602006346
+Colfax,71.067326384466,71.51599646022534,60.33229491173417,-11.183701548491172
+Dodge,64.73500104463214,65.49275842205567,54.213048855905996,-11.279709566149677
+Sarpy,54.971061180200216,57.851310645323586,44.90127436659447,-12.950036278729115`;
+
+    function parseCSV(csv) {
+      const lines = csv.trim().split(/\r?\n/);
+      const headers = lines[0].split(",");
+      return lines.slice(1).map((line) => {
+        const vals = line.split(",");
+        const obj = {};
+        headers.forEach((h, i) => {
+          obj[h] = h === "jurisdiction" ? vals[i] : parseFloat(vals[i]);
+        });
+        obj.gap_vs_pres = obj.percent_ricketts - obj.avg_pct_gop_presidential;
+        return obj;
+      });
+    }
+
+    const data = parseCSV(RAW_CSV);
+
+    // Precompute ranks
+    const byRicketts = [...data].sort((a, b) => b.percent_ricketts - a.percent_ricketts);
+    const bySenShift = [...data].sort((a, b) => b.gop_shift_senate - a.gop_shift_senate);
+    const byPresGap = [...data].sort((a, b) => b.gap_vs_pres - a.gap_vs_pres);
+    data.forEach((d) => {
+      d.rankRicketts = byRicketts.indexOf(d) + 1;
+      d.rankSenShift = bySenShift.indexOf(d) + 1;
+      d.rankPresGap = byPresGap.indexOf(d) + 1;
+    });
+
+    // State
+    let state = {
+      selectedCounty: "Douglas",
+      searchQuery: "",
+      filter: "all",
+      sortKey: "gop_shift_senate",
+      sortDir: "asc", // steepest drops first by default
+      scatterMode: "senate",
+      barMode: "senate"
+    };
+
+    const fmtPct = (v) => v.toFixed(1) + "%";
+    const fmtPct2 = (v) => v.toFixed(2) + "%";
+    const fmtGap = (v) => (v > 0 ? "+" : "") + v.toFixed(2) + " pts";
+
+    // DOM refs
+    const searchInput = document.getElementById("county-search");
+    const clearBtn = document.getElementById("clear-search");
+    const autoList = document.getElementById("autocomplete-list");
+    const spotlightCard = document.getElementById("spotlight-card");
+    const tableBody = document.getElementById("table-body");
+    const tableCount = document.getElementById("table-count");
+    const tooltip = document.getElementById("chart-tooltip");
+
+    function selectCounty(name, syncSearch = false) {
+      const found = data.find((d) => d.jurisdiction.toLowerCase() === name.toLowerCase());
+      if (!found) return;
+      state.selectedCounty = found.jurisdiction;
+      if (syncSearch) {
+        searchInput.value = found.jurisdiction;
+        state.searchQuery = found.jurisdiction;
+        clearBtn.style.display = "block";
+      }
+      renderSpotlight();
+      renderQuickPicks();
+      renderScatter();
+      renderTable();
+    }
+
+    function renderQuickPicks() {
+      document.querySelectorAll(".quick-picks .chip").forEach((btn) => {
+        btn.classList.toggle("selected", btn.dataset.county === state.selectedCounty);
+      });
+    }
+
+    function renderSpotlight() {
+      const d = data.find((x) => x.jurisdiction === state.selectedCounty) || data[0];
+      const senClass = d.gop_shift_senate >= 0 ? "pos" : "neg";
+      const presClass = d.gap_vs_pres >= 0 ? "pos" : "neg";
+
+      spotlightCard.innerHTML = `
+        <div class="spotlight-top">
+          <h3 class="spotlight-county">${d.jurisdiction} County</h3>
+          <div class="spotlight-badges">
+            <span class="badge neutral">Ricketts Rank: #${d.rankRicketts} of 93</span>
+            <span class="badge ${senClass}">vs. Prior Senate: ${fmtGap(d.gop_shift_senate)}</span>
+            <span class="badge ${presClass}">vs. Trump Baseline: ${fmtGap(d.gap_vs_pres)}</span>
+          </div>
+        </div>
+        <div class="spotlight-metrics">
+          <div class="metric-box">
+            <div class="metric-box-label">Pete Ricketts (2026)</div>
+            <div class="metric-box-val" style="color: var(--gop-red);">${fmtPct2(d.percent_ricketts)}</div>
+            <div class="metric-box-note">${d.percent_ricketts >= 50 ? "Won county majority" : "Finished below 50%"}</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box-label">Prior GOP Senate Avg.</div>
+            <div class="metric-box-val" style="color: var(--sen-amber);">${fmtPct2(d.avg_pct_gop_senate)}</div>
+            <div class="metric-box-note">Ricketts shift: <strong>${fmtGap(d.gop_shift_senate)}</strong> (#${d.rankSenShift} of 93)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-box-label">Trump / GOP Pres. Avg.</div>
+            <div class="metric-box-val" style="color: var(--pres-slate);">${fmtPct2(d.avg_pct_gop_presidential)}</div>
+            <div class="metric-box-note">Ricketts gap: <strong>${fmtGap(d.gap_vs_pres)}</strong> (#${d.rankPresGap} of 93)</div>
+          </div>
+        </div>
+        <div class="bar-compare">
+          <div class="bar-row">
+            <div class="bar-row-label">Ricketts 2026</div>
+            <div class="bar-track"><div class="bar-fill ricketts" style="width: ${d.percent_ricketts}%;"></div></div>
+            <div class="bar-val">${fmtPct(d.percent_ricketts)}</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-row-label">Prior GOP Senate Avg.</div>
+            <div class="bar-track"><div class="bar-fill senate" style="width: ${d.avg_pct_gop_senate}%;"></div></div>
+            <div class="bar-val">${fmtPct(d.avg_pct_gop_senate)}</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-row-label">Trump / GOP Pres. Avg.</div>
+            <div class="bar-track"><div class="bar-fill pres" style="width: ${d.avg_pct_gop_presidential}%;"></div></div>
+            <div class="bar-val">${fmtPct(d.avg_pct_gop_presidential)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Search & Autocomplete
+    function updateAutocomplete() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearBtn.style.display = q ? "block" : "none";
+      state.searchQuery = q;
+      renderTable();
+
+      if (!q) {
+        autoList.style.display = "none";
+        return;
+      }
+
+      const matches = data
+        .filter((d) => d.jurisdiction.toLowerCase().includes(q))
+        .sort((a, b) => {
+          const aStarts = a.jurisdiction.toLowerCase().startsWith(q) ? 0 : 1;
+          const bStarts = b.jurisdiction.toLowerCase().startsWith(q) ? 0 : 1;
+          return aStarts - bStarts || a.jurisdiction.localeCompare(b.jurisdiction);
+        })
+        .slice(0, 8);
+
+      if (matches.length === 0) {
+        autoList.innerHTML = `<div class="autocomplete-item" style="color: var(--ink-muted); cursor: default;">No matching county</div>`;
+      } else {
+        autoList.innerHTML = matches
+          .map(
+            (m) => `
+          <div class="autocomplete-item" data-name="${m.jurisdiction}" role="option">
+            <span><strong>${m.jurisdiction}</strong> County</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--ink-secondary);">
+              ${fmtPct(m.percent_ricketts)} (${fmtGap(m.gop_shift_senate)})
+            </span>
+          </div>`
+          )
+          .join("");
+      }
+      autoList.style.display = "block";
+    }
+
+    searchInput.addEventListener("input", updateAutocomplete);
+    searchInput.addEventListener("focus", () => {
+      if (searchInput.value.trim()) updateAutocomplete();
+    });
+
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const q = searchInput.value.trim().toLowerCase();
+        const exact = data.find((d) => d.jurisdiction.toLowerCase() === q);
+        const first = data.find((d) => d.jurisdiction.toLowerCase().includes(q));
+        if (exact || first) {
+          selectCounty((exact || first).jurisdiction, false);
+          autoList.style.display = "none";
+        }
+      } else if (e.key === "Escape") {
+        autoList.style.display = "none";
+      }
+    });
+
+    autoList.addEventListener("click", (e) => {
+      const item = e.target.closest(".autocomplete-item");
+      if (!item || !item.dataset.name) return;
+      selectCounty(item.dataset.name, true);
+      autoList.style.display = "none";
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-box-wrap")) {
+        autoList.style.display = "none";
+      }
+    });
+
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      state.searchQuery = "";
+      clearBtn.style.display = "none";
+      autoList.style.display = "none";
+      renderTable();
+      searchInput.focus();
+    });
+
+    document.querySelectorAll(".quick-picks .chip").forEach((btn) => {
+      btn.addEventListener("click", () => selectCounty(btn.dataset.county, false));
+    });
+
+    // Tooltip helper
+    function showTooltip(evt, html) {
+      tooltip.innerHTML = html;
+      tooltip.style.display = "block";
+      const pad = 12;
+      const rect = tooltip.getBoundingClientRect();
+      let left = evt.clientX + pad;
+      let top = evt.clientY + pad;
+      if (left + rect.width > window.innerWidth - 10) {
+        left = evt.clientX - rect.width - pad;
+      }
+      if (top + rect.height > window.innerHeight - 10) {
+        top = evt.clientY - rect.height - pad;
+      }
+      tooltip.style.left = left + "px";
+      tooltip.style.top = top + "px";
+    }
+
+    function hideTooltip() {
+      tooltip.style.display = "none";
+    }
+
+    // Scatter Plot (SVG)
+    function renderScatter() {
+      const svg = document.getElementById("scatter-svg");
+      const W = 560, H = 360;
+      const pad = { top: 20, right: 20, bottom: 44, left: 48 };
+      const innerW = W - pad.left - pad.right;
+      const innerH = H - pad.top - pad.bottom;
+
+      const isSenate = state.scatterMode === "senate";
+      const xKey = isSenate ? "avg_pct_gop_senate" : "avg_pct_gop_presidential";
+      const xLabel = isSenate ? "Prior GOP Senate Avg. (%)" : "Trump / GOP Presidential Avg. (%)";
+      document.getElementById("scatter-sub").textContent = isSenate
+        ? "Counties below the diagonal line gave Ricketts a smaller share than prior GOP Senate candidates."
+        : "Every county sits below the diagonal line: Ricketts trailed Trump’s GOP presidential baseline statewide.";
+
+      const minVal = 30;
+      const maxVal = 96;
+      const xScale = (v) => pad.left + ((v - minVal) / (maxVal - minVal)) * innerW;
+      const yScale = (v) => pad.top + innerH - ((v - minVal) / (maxVal - minVal)) * innerH;
+
+      const ticks = [40, 50, 60, 70, 80, 90];
+      let html = "";
+
+      // Grid lines
+      ticks.forEach((t) => {
+        const x = xScale(t);
+        const y = yScale(t);
+        html += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#ebe7df" stroke-width="1" />`;
+        html += `<line x1="${x}" y1="${pad.top}" x2="${x}" y2="${H - pad.bottom}" stroke="#ebe7df" stroke-width="1" />`;
+        html += `<text x="${x}" y="${H - pad.bottom + 17}" text-anchor="middle" font-size="11" fill="#71717a" font-family="JetBrains Mono, monospace">${t}%</text>`;
+        html += `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#71717a" font-family="JetBrains Mono, monospace">${t}%</text>`;
+      });
+
+      // Parity line
+      html += `<line x1="${xScale(minVal)}" y1="${yScale(minVal)}" x2="${xScale(maxVal)}" y2="${yScale(maxVal)}" stroke="#71717a" stroke-width="1.5" stroke-dasharray="5 4" />`;
+      html += `<text x="${xScale(88)}" y="${yScale(91)}" font-size="10.5" fill="#52525b" text-anchor="end">Parity line (0 pt gap)</text>`;
+
+      // Axes labels
+      html += `<text x="${pad.left + innerW / 2}" y="${H - 6}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#52525b">${xLabel}</text>`;
+      html += `<text x="14" y="${pad.top + innerH / 2}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#52525b" transform="rotate(-90 14 ${pad.top + innerH / 2})">Ricketts 2026 (%)</text>`;
+
+      // Points (draw unselected first, selected on top)
+      const ordered = [...data].sort((a, b) =>
+        a.jurisdiction === state.selectedCounty ? 1 : b.jurisdiction === state.selectedCounty ? -1 : 0
+      );
+
+      ordered.forEach((d) => {
+        const cx = xScale(d[xKey]);
+        const cy = yScale(d.percent_ricketts);
+        const gap = isSenate ? d.gop_shift_senate : d.gap_vs_pres;
+        const isSelected = d.jurisdiction === state.selectedCounty;
+        const fill = isSelected ? "#1d4ed8" : gap >= 0 ? "#15803d" : "#c2410c";
+        const r = isSelected ? 6.5 : 4.2;
+        const opacity = isSelected ? 1 : 0.78;
+        const stroke = isSelected ? "#ffffff" : "#ffffff";
+        const sw = isSelected ? 2 : 0.8;
+
+        html += `<circle
+          class="scatter-dot"
+          data-county="${d.jurisdiction}"
+          cx="${cx.toFixed(1)}"
+          cy="${cy.toFixed(1)}"
+          r="${r}"
+          fill="${fill}"
+          fill-opacity="${opacity}"
+          stroke="${stroke}"
+          stroke-width="${sw}"
+          style="cursor: pointer;"
+        />`;
+
+        if (isSelected) {
+          html += `<text x="${cx + 9}" y="${cy + 4}" font-size="11.5" font-weight="700" fill="#1d4ed8">${d.jurisdiction}</text>`;
+        }
+      });
+
+      svg.innerHTML = html;
+
+      svg.querySelectorAll(".scatter-dot").forEach((el) => {
+        const d = data.find((x) => x.jurisdiction === el.dataset.county);
+        el.addEventListener("mousemove", (evt) => {
+          const gap = isSenate ? d.gop_shift_senate : d.gap_vs_pres;
+          const bench = isSenate ? d.avg_pct_gop_senate : d.avg_pct_gop_presidential;
+          showTooltip(
+            evt,
+            `<strong>${d.jurisdiction} County</strong>
+             Ricketts: ${fmtPct2(d.percent_ricketts)}<br/>
+             ${isSenate ? "Prior Senate" : "Trump Baseline"}: ${fmtPct2(bench)}<br/>
+             Gap: <b>${fmtGap(gap)}</b>`
+          );
+        });
+        el.addEventListener("mouseleave", hideTooltip);
+        el.addEventListener("click", () => selectCounty(d.jurisdiction, false));
+      });
+    }
+
+    // Diverging / Extremes Bar Chart (SVG)
+    function renderBarChart() {
+      const svg = document.getElementById("bar-svg");
+      const W = 440, H = 360;
+      const pad = { top: 14, right: 56, bottom: 26, left: 100 };
+      const innerW = W - pad.left - pad.right;
+      const innerH = H - pad.top - pad.bottom;
+
+      const isSenate = state.barMode === "senate";
+      const key = isSenate ? "gop_shift_senate" : "gap_vs_pres";
+      document.getElementById("bar-sub").textContent = isSenate
+        ? "Top 8 steepest drops and top 4 closest/positive counties vs. prior Senate avg."
+        : "Top 8 largest gaps and top 4 smallest gaps vs. Trump’s GOP presidential baseline.";
+
+      const sorted = [...data].sort((a, b) => a[key] - b[key]);
+      const items = [...sorted.slice(0, 8), ...sorted.slice(-4)];
+
+      const minVal = -14;
+      const maxVal = 2;
+      const xScale = (v) => pad.left + ((v - minVal) / (maxVal - minVal)) * innerW;
+      const zeroX = xScale(0);
+      const rowH = innerH / items.length;
+      const barH = Math.min(18, rowH - 7);
+
+      let html = "";
+      [-12, -8, -4, 0].forEach((t) => {
+        const x = xScale(t);
+        html += `<line x1="${x}" y1="${pad.top}" x2="${x}" y2="${H - pad.bottom}" stroke="${t === 0 ? "#71717a" : "#ebe7df"}" stroke-width="${t === 0 ? 1.5 : 1}" />`;
+        html += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="10.5" fill="#71717a" font-family="JetBrains Mono, monospace">${t > 0 ? "+" + t : t}</text>`;
+      });
+
+      items.forEach((d, i) => {
+        const val = d[key];
+        const y = pad.top + i * rowH + (rowH - barH) / 2;
+        const xStart = val < 0 ? xScale(val) : zeroX;
+        const width = Math.max(2, Math.abs(xScale(val) - zeroX));
+        const color = val >= 0 ? "#15803d" : "#c2410c";
+        const isSelected = d.jurisdiction === state.selectedCounty;
+
+        if (i === 8) {
+          html += `<line x1="${pad.left}" y1="${pad.top + i * rowH - 2}" x2="${W - 10}" y2="${pad.top + i * rowH - 2}" stroke="#cfc9be" stroke-dasharray="3 3" />`;
+        }
+
+        html += `<text x="${pad.left - 8}" y="${y + barH / 2 + 4}" text-anchor="end" font-size="11.5" font-weight="${isSelected ? "700" : "500"}" fill="${isSelected ? "#1d4ed8" : "#18181b"}" style="cursor:pointer;" class="bar-label" data-county="${d.jurisdiction}">${d.jurisdiction}</text>`;
+        html += `<rect class="bar-rect" data-county="${d.jurisdiction}" x="${xStart.toFixed(1)}" y="${y.toFixed(1)}" width="${width.toFixed(1)}" height="${barH}" rx="3" fill="${isSelected ? "#1d4ed8" : color}" style="cursor:pointer;" />`;
+
+        const labelX = val >= 0 ? zeroX + width + 5 : zeroX + 5;
+        html += `<text x="${labelX.toFixed(1)}" y="${y + barH / 2 + 4}" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="600" fill="${val >= 0 ? "#15803d" : "#52525b"}">${val > 0 ? "+" : ""}${val.toFixed(2)}</text>`;
+      });
+
+      svg.innerHTML = html;
+
+      svg.querySelectorAll(".bar-rect, .bar-label").forEach((el) => {
+        const d = data.find((x) => x.jurisdiction === el.dataset.county);
+        el.addEventListener("mousemove", (evt) => {
+          showTooltip(
+            evt,
+            `<strong>${d.jurisdiction} County</strong>
+             Ricketts: ${fmtPct2(d.percent_ricketts)}<br/>
+             Gap vs. Senate: <b>${fmtGap(d.gop_shift_senate)}</b><br/>
+             Gap vs. Trump: <b>${fmtGap(d.gap_vs_pres)}</b>`
+          );
+        });
+        el.addEventListener("mouseleave", hideTooltip);
+        el.addEventListener("click", () => selectCounty(d.jurisdiction, false));
+      });
+    }
+
+    // Segmented controls for charts
+    document.querySelectorAll("[data-scatter-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-scatter-mode]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.scatterMode = btn.dataset.scatterMode;
+        renderScatter();
+      });
+    });
+
+    document.querySelectorAll("[data-bar-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-bar-mode]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.barMode = btn.dataset.barMode;
+        renderBarChart();
+      });
+    });
+
+    // Table Filtering, Sorting & Rendering
+    function getFilteredData() {
+      return data
+        .filter((d) => {
+          if (state.searchQuery && !d.jurisdiction.toLowerCase().includes(state.searchQuery)) {
+            return false;
+          }
+          if (state.filter === "under50") return d.percent_ricketts < 50;
+          if (state.filter === "bigdrop") return d.gop_shift_senate < -9;
+          if (state.filter === "positive") return d.gop_shift_senate > 0;
+          return true;
+        })
+        .sort((a, b) => {
+          const k = state.sortKey;
+          const mult = state.sortDir === "asc" ? 1 : -1;
+          if (k === "jurisdiction") return a[k].localeCompare(b[k]) * mult;
+          return (a[k] - b[k]) * mult;
+        });
+    }
+
+    function renderTable() {
+      const rows = getFilteredData();
+      tableCount.textContent = `Showing ${rows.length} of ${data.length} counties`;
+
+      if (rows.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="6" class="empty-state">No counties match your current search or filter.</td></tr>`;
+        return;
+      }
+
+      tableBody.innerHTML = rows
+        .map((d) => {
+          const senCls = d.gop_shift_senate >= 0 ? "pos" : "neg";
+          const presCls = d.gap_vs_pres >= 0 ? "pos" : "neg";
+          const selectedCls = d.jurisdiction === state.selectedCounty ? "selected-row" : "";
+          return `
+            <tr class="${selectedCls}" data-county="${d.jurisdiction}">
+              <td><strong>${d.jurisdiction}</strong></td>
+              <td class="num">${fmtPct2(d.percent_ricketts)}</td>
+              <td class="num">${fmtPct2(d.avg_pct_gop_senate)}</td>
+              <td class="num"><span class="pill-val ${senCls}">${fmtGap(d.gop_shift_senate)}</span></td>
+              <td class="num">${fmtPct2(d.avg_pct_gop_presidential)}</td>
+              <td class="num"><span class="pill-val ${presCls}">${fmtGap(d.gap_vs_pres)}</span></td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    tableBody.addEventListener("click", (e) => {
+      const tr = e.target.closest("tr[data-county]");
+      if (!tr) return;
+      selectCounty(tr.dataset.county, false);
+    });
+
+    document.querySelectorAll("thead th[data-sort]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (state.sortKey === key) {
+          state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+        } else {
+          state.sortKey = key;
+          state.sortDir = key === "jurisdiction" ? "asc" : "desc";
+        }
+        document.querySelectorAll("thead th .sort-arrow").forEach((s) => (s.textContent = ""));
+        th.querySelector(".sort-arrow").textContent = state.sortDir === "asc" ? "▲" : "▼";
+        renderTable();
+      });
+    });
+
+    document.querySelectorAll(".filter-pills .chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pills .chip").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.filter = btn.dataset.filter;
+        renderTable();
+      });
+    });
+
+    // Export CSV
+    document.getElementById("download-csv").addEventListener("click", () => {
+      const headers = [
+        "jurisdiction",
+        "percent_ricketts",
+        "avg_pct_gop_senate",
+        "gop_shift_senate",
+        "avg_pct_gop_presidential",
+        "gap_vs_trump"
+      ];
+      const csvRows = [
+        headers.join(","),
+        ...data.map((d) =>
+          [
+            d.jurisdiction,
+            d.percent_ricketts.toFixed(4),
+            d.avg_pct_gop_senate.toFixed(4),
+            d.gop_shift_senate.toFixed(4),
+            d.avg_pct_gop_presidential.toFixed(4),
+            d.gap_vs_pres.toFixed(4)
+          ].join(",")
+        )
+      ];
+      const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "nebraska_2026_senate_results_with_trump_gap.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Initial render
+    renderSpotlight();
+    renderQuickPicks();
+    renderScatter();
+    renderBarChart();
+    renderTable();
+  </script>
+</body>
+</html>
