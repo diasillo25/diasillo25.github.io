@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pass the Torch: A Chuck Schumer Retirement Game</title>
+<meta name="description" content="A three-round news game about Sen. Chuck Schumer's decision not to seek re-election in 2028.">
+<style>
+  :root { --paper:#faf7f2; --card:#fff; --ink:#1a1a1a; --muted:#5f5b55; --rule:#ddd6ca; --red:#b3261e; --good:#1e6b3a; }
+  * { box-sizing: border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:"Times New Roman",Times,"Liberation Serif",serif; font-size:18px; line-height:1.45; }
+  main { max-width:680px; margin:0 auto; padding:20px 16px 40px; }
+  .kicker { color:var(--red); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; margin:0 0 4px; }
+  h1 { font-size:clamp(2rem,8vw,2.8rem); line-height:1.05; margin:0 0 8px; }
+  h2 { font-size:1.4rem; line-height:1.2; margin:0 0 12px; }
+  .dek { color:var(--muted); margin:0 0 18px; }
+  .cta { background:var(--red); color:#fff; border-radius:12px; padding:14px 18px; display:flex; gap:14px; align-items:center; box-shadow:0 4px 0 rgba(0,0,0,.2); margin-bottom:18px; }
+  .cta span.hand { font-size:2.2rem; animation:nudge 1.2s ease-in-out infinite; }
+  .cta strong { display:block; font-size:1.5rem; line-height:1.15; }
+  @keyframes nudge { 50% { transform:translateY(8px); } }
+  .hud { display:flex; justify-content:space-between; font-weight:700; font-size:.95rem; gap:10px; }
+  .track { position:relative; height:10px; background:var(--rule); border-radius:5px; margin:26px 14px 18px 0; }
+  .fill { height:100%; width:0; background:var(--red); border-radius:5px; transition:width .35s; }
+  .torch { position:absolute; bottom:2px; left:0; font-size:1.6rem; transform:translateX(-40%); transition:left .35s; }
+  .card { background:var(--card); border:1px solid var(--rule); border-top:5px solid var(--red); border-radius:10px; padding:20px 18px; }
+  button { font:inherit; cursor:pointer; min-height:48px; border-radius:8px; border:2px solid var(--ink); background:#fff; color:var(--ink); padding:10px 16px; touch-action:manipulation; }
+  button:hover:not(:disabled) { border-color:var(--red); color:var(--red); }
+  button:disabled { cursor:default; opacity:.65; }
+  button.primary { background:var(--red); border-color:var(--red); color:#fff; font-weight:700; width:100%; font-size:1.2rem; }
+  button.primary:hover { color:#fff; filter:brightness(1.1); }
+  button.right { background:var(--good); border-color:var(--good); color:#fff; opacity:1; }
+  button.wrong { background:var(--red); border-color:var(--red); color:#fff; opacity:1; }
+  :focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+  .choices { display:grid; gap:10px; grid-template-columns:1fr 1fr; }
+  .choices.stack { grid-template-columns:1fr; }
+  .stepper { display:flex; align-items:center; justify-content:center; gap:14px; margin:6px 0 14px; }
+  .stepper button { width:64px; font-size:1.8rem; font-weight:700; }
+  .stepper output { font-size:3.4rem; font-weight:700; min-width:2.4em; text-align:center; color:var(--red); }
+  input[type=range] { width:100%; accent-color:var(--red); height:36px; margin-bottom:8px; }
+  .feedback { margin:16px 0 12px; padding:12px 14px; background:var(--paper); border-left:5px solid var(--red); }
+  .feedback.ok { border-left-color:var(--good); }
+  ol.placed { padding-left:24px; }
+  ol.placed li { margin-bottom:6px; }
+  footer { margin-top:22px; font-size:.9rem; color:var(--muted); border-top:1px solid var(--rule); padding-top:12px; }
+  footer a { color:var(--red); }
+  @media (max-width:420px) { .choices { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Interactive news game</p>
+  <h1>Pass the Torch</h1>
+  <p class="dek">Sen. Chuck Schumer of New York says he will not run again in 2028. How much do you know about the announcement and the career behind it?</p>
+
+  <div class="cta" id="cta">
+    <span class="hand" aria-hidden="true">👇</span>
+    <div><strong>This is a game. Play it!</strong>Tap the buttons to carry the torch to the finish.</div>
+  </div>
+
+  <div id="progress" hidden>
+    <div class="hud"><span id="round"></span><span id="score"></span></div>
+    <div class="track" aria-hidden="true"><div class="fill" id="fill"></div><span class="torch" id="torch">🔥</span></div>
+  </div>
+
+  <section class="card" id="stage" aria-live="polite"></section>
+
+  <footer>
+    Source: <a href="https://www.nytimes.com/2026/12/06/us/politics/chuck-schumer-retiring-2028.html" target="_blank" rel="noopener">The New York Times, report on Schumer's retirement announcement (December 2026)</a>.
+    Facts are drawn from that article and restated for this game.
+  </footer>
+</main>
+
+<script>
+const TF = [
+  ["Schumer announced he is leaving the Senate immediately.", false, "He plans to serve out his term, spending the last two years as majority leader."],
+  ["He has never lost one of his own elections.", true, "His streak began with a 1974 run for the New York State Assembly."],
+  ["In his interview, he endorsed a successor for his Senate seat.", false, "He recommended no one, either for the seat or for the leader's job."],
+  ["Progressives had been pushing to remove him as leader.", true, "That effort failed, but it showed how weak his standing was on the left."]
+];
+const NUMS = [
+  { q:"How old is Schumer as he announces his decision?", a:76, min:60, max:90, why:"He is 76, with nearly half a century in Congress." },
+  { q:"How old was he when he won his State Assembly race?", a:23, min:18, max:45, why:"At 23, he became the Assembly's youngest member since Theodore Roosevelt." },
+  { q:"How many votes did he get to return as majority leader?", a:38, min:25, max:56, why:"He got 38 votes and defeated Sen. Chris Van Hollen of Maryland." },
+  { q:"How many seats will Senate Democrats hold next year?", a:56, min:45, max:65, why:"They will hold 56, after flipping nine seats." }
+];
+const WHO = [
+  ["Who is the new No. 2 Senate Democrat?", ["Brian Schatz","Chris Van Hollen","Alexandria Ocasio-Cortez","Nancy Pelosi"], 0, "Schatz, of Hawaii, now holds the second-ranking post."],
+  ["Whom did Schumer urge in July 2024 to end a re-election campaign?", ["Barack Obama","Joe Biden","Nancy Pelosi","Donald Trump"], 1, "He visited Biden in Delaware, and the appeal was credited with helping persuade Biden to step aside."],
+  ["Which House member's next move is now in the spotlight?", ["Nancy Pelosi","Brian Schatz","Alexandria Ocasio-Cortez","Chris Van Hollen"], 2, "Attention turns to whether Ocasio-Cortez will seek a Senate seat or the presidency."]
+];
+// Listed in correct order.
+const TIMELINE = [
+  ["Wins a seat in the New York State Assembly", "1974"],
+  ["Secures an assault weapons ban as a House member", "House years"],
+  ["Leads a Senate Democratic campaign drive to regain the majority", "2006"],
+  ["Urges President Biden to drop his re-election bid", "2024"],
+  ["Oversees a campaign effort that flips nine Senate seats", "2026"],
+  ["Announces he will not run in 2028", "December 2026"]
+];
+// Display order for the timeline cards, deliberately scrambled.
+const SCRAMBLE = [3,0,5,2,4,1];
+
+const TOTAL = TF.length + NUMS.length + WHO.length + TIMELINE.length;
+const stage = document.getElementById("stage");
+const $ = id => document.getElementById(id);
+let score, done, steps;
+
+function el(tag, text, cls) {
+  const n = document.createElement(tag);
+  if (text !== undefined) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+function button(label, onClick, cls) {
+  const b = el("button", label, cls);
+  b.type = "button";
+  b.onclick = onClick;
+  return b;
+}
+function hud(label) {
+  $("round").textContent = label;
+  $("score").textContent = "Score: " + score + " / " + TOTAL;
+  const pct = done / TOTAL * 100 + "%";
+  $("fill").style.width = pct;
+  $("torch").style.left = pct;
+}
+function feedback(ok, text, label) {
+  const f = el("div", undefined, "feedback" + (ok ? " ok" : ""));
+  f.append(el("strong", (ok ? "✓ Correct. " : "✗ Not quite. ")), text);
+  const next = button("Next →", () => advance(), "primary");
+  stage.append(f, next);
+  hud(label);
+  next.focus({ preventScroll:true });
+  next.scrollIntoView({ block:"nearest" });
+}
+
+function intro() {
+  $("cta").hidden = false;
+  $("progress").hidden = true;
+  stage.replaceChildren(
+    el("h2", "Three rounds, " + TOTAL + " points"),
+    el("p", "1. Fact or fiction. 2. Guess the number and name the name. 3. Put a career in order."),
+    button("▶ Start playing", start, "primary")
+  );
+}
+
+function start() {
+  score = 0; done = 0;
+  steps = [
+    ...TF.map((_, i) => () => trueFalse(i)),
+    ...NUMS.map((_, i) => () => numbers(i)),
+    ...WHO.map((_, i) => () => who(i)),
+    timeline
+  ];
+  $("cta").hidden = true;
+  $("progress").hidden = false;
+  advance();
+}
+function advance() {
+  (steps.shift() || finish)();
+  window.scrollTo(0, 0);
+}
+
+function trueFalse(i) {
+  const [q, answer, why] = TF[i];
+  const label = "Round 1: Fact or fiction · " + (i+1) + "/" + TF.length;
+  const box = el("div", undefined, "choices");
+  [["Fact", true], ["Fiction", false]].forEach(([name, val]) => {
+    const b = button(name, () => {
+      const ok = val === answer;
+      [...box.children].forEach(c => c.disabled = true);
+      b.className = ok ? "right" : "wrong";
+      done++; if (ok) score++;
+      feedback(ok, why, label);
+    });
+    box.append(b);
+  });
+  stage.replaceChildren(el("h2", q), box);
+  hud(label);
+}
+
+function numbers(i) {
+  const n = NUMS[i];
+  const label = "Round 2: By the numbers · " + (i+1) + "/" + NUMS.length;
+  let val = Math.round((n.min + n.max) / 2);
+  if (val === n.a) val += 3;
+  const out = el("output", val);
+  const range = el("input");
+  Object.assign(range, { type:"range", min:n.min, max:n.max, value:val });
+  range.setAttribute("aria-label", n.q);
+  const set = v => { val = Math.min(n.max, Math.max(n.min, v)); out.textContent = val; range.value = val; };
+  range.oninput = () => set(+range.value);
+  const minus = button("−", () => set(val-1)), plus = button("+", () => set(val+1));
+  minus.setAttribute("aria-label", "One lower");
+  plus.setAttribute("aria-label", "One higher");
+  const row = el("div", undefined, "stepper");
+  row.append(minus, out, plus);
+  const lock = button("Lock in my guess", () => {
+    const ok = val === n.a;
+    [range, minus, plus, lock].forEach(c => c.disabled = true);
+    lock.hidden = true;
+    done++; if (ok) score++;
+    feedback(ok, "The answer is " + n.a + ". " + n.why, label);
+  }, "primary");
+  stage.replaceChildren(el("h2", n.q), el("p", "Slide or tap to set your guess."), row, range, lock);
+  hud(label);
+}
+
+function who(i) {
+  const [q, names, answer, why] = WHO[i];
+  const label = "Round 2: Name the name · " + (i+1) + "/" + WHO.length;
+  const box = el("div", undefined, "choices stack");
+  names.forEach((name, j) => box.append(button(name, () => {
+    const ok = j === answer;
+    [...box.children].forEach((c, k) => { c.disabled = true; if (k === answer) c.className = "right"; });
+    if (!ok) box.children[j].className = "wrong";
+    done++; if (ok) score++;
+    feedback(ok, why, label);
+  })));
+  stage.replaceChildren(el("h2", q), box);
+  hud(label);
+}
+
+function timeline() {
+  const label = "Round 3: Build the career";
+  let next = 0, missed = false;
+  const placed = el("ol", undefined, "placed");
+  const box = el("div", undefined, "choices stack");
+  const note = el("p", "Start with the earliest.");
+  SCRAMBLE.forEach(idx => {
+    const b = button(TIMELINE[idx][0], () => {
+      if (idx !== next) {
+        missed = true;
+        b.className = "wrong";
+        note.textContent = "✗ Something else came first. Try again.";
+        setTimeout(() => b.className = "", 700);
+        return;
+      }
+      if (!missed) score++;
+      missed = false; next++; done++;
+      const li = el("li");
+      li.append(el("strong", TIMELINE[idx][1] + ": "), TIMELINE[idx][0]);
+      placed.append(li);
+      b.remove();
+      note.textContent = "✓ Placed. What came next?";
+      hud(label);
+      if (next === TIMELINE.length) {
+        note.textContent = "Timeline complete.";
+        const go = button("See my result →", advance, "primary");
+        stage.append(go);
+        go.focus({ preventScroll:true });
+        go.scrollIntoView({ block:"nearest" });
+      }
+    });
+    box.append(b);
+  });
+  stage.replaceChildren(el("h2", "Tap the moments in order"), el("p", "A point for each one you get on the first try."), placed, note, box);
+  hud(label);
+}
+
+function finish() {
+  const pct = score / TOTAL;
+  const rank = pct >= .85 ? "Majority leader material" : pct >= .6 ? "Seasoned legislator" : pct >= .35 ? "Ambitious newcomer" : "Freshman orientation";
+  hud("Finished");
+  stage.replaceChildren(
+    el("h2", "🔥 Torch passed: " + score + " of " + TOTAL),
+    el("p", "Your rank: " + rank + "."),
+    el("p", "What happens next: New York gets an open Senate seat race, and Senate Democrats will need a new leader. Schumer says he will spend his remaining time on his party's economic agenda and on setting up wins in 2028."),
+    button("↻ Play again", start, "primary")
+  );
+}
+
+intro();
+</script>
+</body>
+</html>
