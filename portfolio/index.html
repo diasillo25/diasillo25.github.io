@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dawson Iasillo | Portfolio</title>
-  <meta name="description" content="Producing, broadcasting, print writing and investigative reporting by Dawson Iasillo.">
+  <meta name="description" content="Producing, broadcasting, print writing, investigative and data journalism by Dawson Iasillo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -86,7 +86,7 @@
     .flip p { grid-column:2 / -1; margin:6px 0 0; color:var(--muted); animation:rise .3s ease; }
 
     .video { position:relative; aspect-ratio:16/9; background:var(--ink); overflow:hidden; margin-bottom:18px; border:10px solid #fff; box-shadow:0 14px 30px rgba(40,15,10,.18); }
-    .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .video iframe, .video video { position:absolute; inset:0; width:100%; height:100%; border:0; }
     .video button { position:absolute; inset:0; width:100%; border:0; color:var(--cream); background:linear-gradient(135deg,var(--wine),#1b1514); display:flex; flex-direction:column; gap:14px; align-items:center; justify-content:center; font:italic 1.8rem var(--serif); }
     .video button i { width:70px; height:70px; border-radius:50%; border:1px solid var(--cream); display:grid; place-items:center; font-style:normal; font-size:1.3rem; transition:background .2s,color .2s,transform .2s; }
     .video button:hover i { background:var(--cream); color:var(--wine); transform:scale(1.1); }
@@ -135,6 +135,10 @@
     .dn-card { background:var(--cream); color:var(--ink); padding:24px; }
     .dn-card h3 { text-transform:uppercase; color:var(--wine); }
     .dn-card p { margin:0; color:var(--muted); }
+    .rbox { display:flex; gap:24px; align-items:center; background:var(--wine); color:var(--cream); padding:26px 28px; margin:0 0 26px; }
+    .rbox > b { font:italic 400 6rem/1 var(--serif); }
+    .rbox h3 { text-transform:uppercase; font-size:2.2rem; }
+    .rbox p { margin:0; color:#ecdcd2; }
     .awards { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin:34px 0; }
     .award { border:1px solid var(--cream); border-radius:50%; width:170px; height:170px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:14px; transition:transform .3s,background .3s,color .3s; }
     .award:hover { transform:rotate(-6deg) scale(1.05); background:var(--cream); color:var(--wine); }
@@ -170,7 +174,7 @@
 
 <div class="top"><div class="wrap">
   <p class="logo">DAWSON IASILLO</p>
-  <div><a href="#about">About</a><a href="#dn">Daily Nebraskan</a><a href="#resume">Résumé</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+  <div><a href="#about">About</a><a href="#resume">Résumé</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
 </div></div>
 
 <header class="hero">
@@ -187,7 +191,7 @@
   <div>
     <p class="roles" id="roles">Journalist and producer</p>
     <h2>A newsroom leader <em class="i">who still</em> chases the story</h2>
-    <p>I study journalism and political science at the University of Nebraska–Lincoln, class of December 2026. I run a newsroom, anchor live broadcasts, write columns and report in the field.</p>
+    <p>I study journalism and political science at the University of Nebraska–Lincoln, class of May 2027. I run a newsroom, anchor live broadcasts, write columns, report in the field and tell stories with data in RStudio.</p>
     <a class="pill" href="mailto:dawsoniasillo@gmail.com">Get in touch</a>
   </div>
   <figure class="polaroid"><img src="../images/headshot.jpg" alt=""><figcaption>Lincoln, Nebraska</figcaption></figure>
@@ -213,9 +217,11 @@
       <div class="dn-card"><h3>Lead</h3><p>I assist senior editorial staff with newsroom decision-making.</p></div>
     </div>
     <div class="awards">
-      <div class="award"><b>1st</b><span>Place, National Issue Article, 2024</span></div>
-      <div class="award"><b>3rd</b><span>Place, Personal Column, 2024</span></div>
-      <div class="award"><b>2x</b><span>Nominated for semester writing awards</span></div>
+      <div class="award"><b>10+</b><span>Semester writing award nominations</span></div>
+      <div class="award"><b>1st</b><span>National Issues<br>2024 · 2025 · 2026</span></div>
+      <div class="award"><b>1st</b><span>Personal Column<br>2026</span></div>
+      <div class="award"><b>2nd</b><span>Place, Column<br>2025</span></div>
+      <div class="award"><b>3rd</b><span>Personal Column<br>2024</span></div>
     </div>
     <p class="center"><a class="pill" href="#work" data-go="print">Read my stories</a></p>
   </div>
@@ -226,6 +232,7 @@
   <button role="tab" data-tab="broadcasting">Broadcasting</button>
   <button role="tab" data-tab="print">Print writing</button>
   <button role="tab" data-tab="investigative">Investigative</button>
+  <button role="tab" data-tab="data">Data &amp; R</button>
 </div></nav>
 
 <main>
@@ -251,13 +258,17 @@
     <div class="body">
     <h2>On air</h2>
     <p class="intro">I anchor live newscasts for Nebraska Nightly, write the scripts and report on politics.</p>
-    <div class="video"><button data-embed="https://www.youtube-nocookie.com/embed/zHYFyX7AuAw?start=14575&autoplay=1"><i>▶</i>Watch me anchor</button></div>
-    <a class="pill" href="https://www.youtube.com/live/zHYFyX7AuAw?t=14575" target="_blank" rel="noopener">Open on YouTube ↗</a>
+    <div class="video"><video controls preload="none" playsinline poster="reel-poster.jpg" src="dawson-iasillo-reel.mp4" aria-label="Dawson Iasillo's anchor and reporter reel"></video></div>
+    <p class="intro">My reel: anchoring, election night coverage and reporting.</p>
     <div class="flips" style="margin-top:26px">
       <button class="flip" aria-expanded="false" data-more="I anchor live newscasts."><strong>Anchoring</strong><em aria-hidden="true">+</em></button>
       <button class="flip" aria-expanded="false" data-more="I write the scripts that go to broadcast."><strong>Broadcast writing</strong><em aria-hidden="true">+</em></button>
       <button class="flip" aria-expanded="false" data-more="I conduct exclusive interviews as a political reporter."><strong>Interviews</strong><em aria-hidden="true">+</em></button>
     </div>
+    <h3>Interview clips</h3>
+    <p class="intro">My exclusive interview with CNN's Jeff Zeleny for Nebraska Nightly, March 2025.</p>
+    <div class="video"><button data-embed="https://www.youtube-nocookie.com/embed/ySR1s3fdG9Y?start=868&autoplay=1"><i>▶</i>Watch my Jeff Zeleny interview</button></div>
+    <a class="pill" href="https://www.youtube.com/live/ySR1s3fdG9Y?t=868" target="_blank" rel="noopener">Open on YouTube ↗</a>
     </div>
   </section>
 
@@ -265,7 +276,7 @@
     <div class="side" aria-hidden="true">Print</div>
     <div class="body">
     <h2>In print</h2>
-    <p class="intro">Senior Opinion Editor and Columnist at the Daily Nebraskan since September 2024, with more than 18 published articles. Winner of 1st Place, National Issue Article, and 3rd Place, Personal Column (2024). Filter or search my stories.</p>
+    <p class="intro">Senior Opinion Editor and Columnist at the Daily Nebraskan since September 2024, with more than 18 published articles. More than 10 semester writing award nominations, including 1st Place for national issues in 2024, 2025 and 2026 and 1st Place personal column in 2026. Filter or search my stories.</p>
     <div class="filters" id="filters" role="group" aria-label="Filter stories"></div>
     <input type="search" id="q" placeholder="Search headlines…" aria-label="Search headlines">
     <div class="grid" id="stories"></div>
@@ -284,6 +295,23 @@
     </div>
   </section>
 
+  <section class="panel" id="data" role="tabpanel" hidden>
+    <div class="side" aria-hidden="true">Data</div>
+    <div class="body">
+    <h2>Stories in <em class="i">numbers</em></h2>
+    <p class="intro">I have data journalism experience working with Matthew Waite, author of <i>The Art of Data Journalism</i>.</p>
+    <div class="rbox"><b aria-hidden="true">R</b><div><h3>Highly proficient in RStudio</h3><p>Data journalism is one of my strongest skills, and I am highly proficient in R and RStudio.</p></div></div>
+    <p class="intro">Here are interactive projects you can try.</p>
+    <div class="grid">
+      <a class="story" href="../nebraska_2026election_results/" target="_blank" rel="noopener"><small>Interactive · Election</small><h3>Ricketts won Nebraska, but trailed prior GOP benchmarks</h3><span>Explore ↗</span></a>
+      <a class="story" href="../field-to-plate/" target="_blank" rel="noopener"><small>Interactive · Agriculture</small><h3>From Field to Plate: What the Numbers Say</h3><span>Explore ↗</span></a>
+      <a class="story" href="../majors.html" target="_blank" rel="noopener"><small>Interactive · Education</small><h3>Where are Nebraska students headed?</h3><span>Explore ↗</span></a>
+      <a class="story" href="../dunkin-last-call/" target="_blank" rel="noopener"><small>Arcade game · Campus</small><h3>Last Call at Love Library</h3><span>Explore ↗</span></a>
+      <a class="story" href="../Headline-or-Hoax/" target="_blank" rel="noopener"><small>Game · Media literacy</small><h3>Headline or Hoax</h3><span>Explore ↗</span></a>
+    </div>
+  </div>
+  </section>
+
   <section class="wrap resume" id="resume">
     <h2>The <em class="i">full</em> résumé</h2>
     <div class="flips">
@@ -291,15 +319,15 @@
       <button class="flip" aria-expanded="false" data-more="I write weekly columns, edit and fact-check submissions, manage responses to controversial pieces and assist senior editorial staff with newsroom decisions."><strong>Daily Nebraskan<small>Senior Opinion Editor &amp; Columnist · Sept 2024 – present</small></strong><em aria-hidden="true">+</em></button>
       <button class="flip" aria-expanded="false" data-more="Investigative reporting on housing in America. I spoke with 100+ people across 10 U.S. cities and compiled photo essays profiling people who have faced homelessness."><strong>Carnegie-Knight News21<small>National Fellow · Phoenix · Summer 2026</small></strong><em aria-hidden="true">+</em></button>
       <button class="flip" aria-expanded="false" data-more="I host and produce a weekly political news podcast, and record, edit and publish episodes to YouTube and Spotify."><strong>Punctual Politics<small>Podcast Host · Aug 2025 – present</small></strong><em aria-hidden="true">+</em></button>
+      <button class="flip" aria-expanded="false" data-more="I manage social media and create content for the Husker Vote Coalition, work that draws on my advertising and public relations skills."><strong>Husker Vote Coalition<small>Social Media Manager &amp; Content Creator · University of Nebraska–Lincoln · Aug 2025 – present</small></strong><em aria-hidden="true">+</em></button>
       <button class="flip" aria-expanded="false" data-more="I recruit prospective students, represent the College of Journalism and Mass Communications, coordinate and market upcoming events, and teach journalism workshops to high school students."><strong>COJMC Ambassador<small>University of Nebraska–Lincoln · Oct 2025 – present</small></strong><em aria-hidden="true">+</em></button>
-      <button class="flip" aria-expanded="false" data-more="I coordinate campaign events and outreach, manage phone banking (75–100 calls per session), assist with social media strategy, and opened and staffed a new campaign office in Scottsbluff."><strong>Osborn for Senate<small>Lead Intern Manager · Aug 2024 – present</small></strong><em aria-hidden="true">+</em></button>
       <button class="flip" aria-expanded="false" data-more="I coordinated speaker outreach for DemocracyFest 2025 and promoted the organization on college campuses nationwide."><strong>Dream for America<small>Communications Manager · Remote · April – Aug 2025</small></strong><em aria-hidden="true">+</em></button>
       <button class="flip" aria-expanded="false" data-more="I wrote detailed summaries of Nebraska Unicameral hearings for lobbyists, building policy analysis and networking experience."><strong>Kissel, Kohout, ES Associates<small>Legislative Notetaker · Lincoln</small></strong><em aria-hidden="true">+</em></button>
     </div>
     <div class="cols">
-      <div><h3>Education</h3><ul><li><b>University of Nebraska–Lincoln</b><br>B.A. Journalism &amp; Political Science<br>December 2026 · GPA 3.5</li><li><b>Scottsbluff High School</b><br>2023 · GPA 3.85</li></ul></div>
-      <div><h3>Awards</h3><ul><li>Nebraska State Journalism Competition, Editorial State Champion</li><li>Susan B. Anthony Award</li><li>George Mason University Invitational Nominee</li><li>Sandy &amp; Larry Lutz Reporting Scholarship</li><li>Chloe &amp; Emil Reutzel Scholarship</li><li>Miller Family Leadership Scholarship</li><li>P.E.O. STAR Scholarship</li><li>Husker Power Scholarship</li></ul></div>
-      <div><h3>Skills</h3><ul><li>Political reporting</li><li>Broadcast writing</li><li>Editing &amp; fact-checking</li><li>Interviewing</li><li>Podcast production</li><li>Campaign communications</li><li>Newsroom leadership</li></ul></div>
+      <div><h3>Education</h3><ul><li><b>University of Nebraska–Lincoln</b><br>B.A. Journalism &amp; Political Science<br>May 2027 · GPA 3.5</li><li><b>Scottsbluff High School</b><br>2023 · GPA 3.85</li></ul></div>
+      <div><h3>Awards</h3><ul><li><b>10+ semester writing award nominations</b></li><li>1st Place, National Issues: 2024, 2025, 2026</li><li>1st Place, Personal Column: 2026</li><li>2nd Place, Column: 2025</li><li>3rd Place, Personal Column: 2024</li><li>Nebraska State Journalism Competition, Editorial State Champion</li><li>Susan B. Anthony Award</li><li>George Mason University Invitational Nominee</li><li>Sandy &amp; Larry Lutz Reporting Scholarship</li><li>Chloe &amp; Emil Reutzel Scholarship</li><li>Miller Family Leadership Scholarship</li><li>P.E.O. STAR Scholarship</li><li>Husker Power Scholarship</li></ul></div>
+      <div><h3>Skills</h3><ul><li><b>R &amp; RStudio</b></li><li><b>Data journalism</b></li><li>Social media management</li><li>Content creation</li><li>Advertising &amp; public relations</li><li>Political reporting</li><li>Broadcast writing</li><li>Editing &amp; fact-checking</li><li>Interviewing</li><li>Podcast production</li><li>Campaign communications</li><li>Newsroom leadership</li></ul></div>
     </div>
   </section>
 
@@ -312,6 +340,7 @@
       <button class="chip" aria-pressed="false" data-need="broadcasting">Someone on camera</button>
       <button class="chip" aria-pressed="false" data-need="print">A writer and editor</button>
       <button class="chip" aria-pressed="false" data-need="investigative">A reporter who digs</button>
+      <button class="chip" aria-pressed="false" data-need="data">Someone who works with data</button>
     </div>
     <p id="answer" aria-live="polite" style="margin:6px 0 0">Choose one and I'll take you to the proof.</p>
   </div>
@@ -354,7 +383,8 @@
     producing: "I executive produced election coverage with more than 130 people.",
     broadcasting: "I anchor live newscasts and write the scripts.",
     print: "I've published 18+ articles and edit and fact-check other writers.",
-    investigative: "I reported on housing in 10 cities as a News21 fellow."
+    investigative: "I reported on housing in 10 cities as a News21 fellow.",
+    data: "I am highly proficient in R and RStudio and have data journalism experience with Matthew Waite."
   };
   const tabs = $$("[data-tab]");
 
@@ -364,6 +394,7 @@
       p.hidden = p.id !== id;
       // stop video or audio in tabs that are no longer visible
       if (p.hidden) p.querySelectorAll(".video iframe").forEach(f => f.replaceWith(f.facade));
+      if (p.hidden) p.querySelectorAll(".video video").forEach(v => v.pause());
     });
     if (scroll) $("#work").scrollIntoView();
   }
@@ -386,12 +417,16 @@
   }));
 
   $$("[data-embed]").forEach(b => b.addEventListener("click", () => {
+    $$(".video iframe").forEach(x => x.replaceWith(x.facade));
+    $$(".video video").forEach(v => v.pause());
     const f = document.createElement("iframe");
     f.src = b.dataset.embed; f.title = b.textContent.slice(1);
     f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
     f.facade = b;
     b.replaceWith(f);
   }));
+
+  $$(".video video").forEach(v => v.addEventListener("play", () => $$(".video iframe").forEach(x => x.replaceWith(x.facade))));
 
   let cat = "All";
   function drawStories() {
@@ -433,7 +468,7 @@
   }));
 
   // rotating role line
-  const roles = ["Executive producer", "News anchor", "Columnist and editor", "Investigative reporter"];
+  const roles = ["Executive producer", "News anchor", "Columnist and editor", "Investigative reporter", "Data journalist"];
   if (!calm) { let r = 0; $("#roles").textContent = roles[0]; setInterval(() => { r = (r + 1) % roles.length; $("#roles").textContent = roles[r]; }, 2200); }
   else $("#roles").textContent = roles.join(" · ");
 
